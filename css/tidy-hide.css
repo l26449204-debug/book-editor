@@ -1,0 +1,1 @@
+html:not(.hdr-ok) header.top,html:not(.hdr-ok) #topbar,html:not(.hdr-ok) #rtabs,html:not(.hdr-ok) #tb,html:not(.hdr-ok) #side{opacity:0!important;visibility:hidden!important;animation:tidyfb 0s 6s forwards}@keyframes tidyfb{to{opacity:1;visibility:visible}}

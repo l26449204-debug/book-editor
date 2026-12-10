@@ -1,0 +1,92 @@
+
+.hk{background:#fff}.hk .hk-bg,.hk .hk-fr{position:absolute}.hk .hk-bg{inset:0}
+.hk .hk-in{position:absolute;inset:11%;display:flex;flex-direction:column;font:11.5pt/1.75 var(--bf);color:#222;direction:rtl}
+.hk .hke{outline:none;min-height:1em;cursor:text;pointer-events:auto;user-select:text;-webkit-user-select:text;border-radius:3pt}
+.hk .hke:hover{outline:1px dashed rgba(44,74,138,.45);outline-offset:2px}.hk .hke:focus{outline:none}
+@media print{.hk .hke:hover,.hk .hke:focus{outline:0;background:none}}
+.hk .hk-b{text-align:justify;flex:1;overflow:hidden}.hk .hk-b p,.hk .hk-b div{margin:0 0 .55em}
+.hk .hk-g{font-weight:700;text-align:left;margin-top:8pt;padding-inline-start:40%}
+.hk .hk-d{font-size:10pt;margin-bottom:8pt}
+.hk .hk-t{font:700 15pt/1.3 var(--bfb);text-align:center}.hk .hk-n{font:700 17pt/1.3 var(--bfb);text-align:center}.hk .hk-s{text-align:center;font-size:11pt}
+.hk .hk-img{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;border:1.5px dashed #aaa;border-radius:4pt;color:#777;font:10pt var(--bf);overflow:hidden}
+.hk .hk-img.has{border:0}.hk .hk-img img{max-width:100%;max-height:100%;object-fit:contain}
+@media print{.hk .hk-img:not(.has){display:none}}
+/* 1: משובץ + תיבת כותרת */
+.hk-s1 .hk-bg{background:#e4e4e4 repeating-linear-gradient(45deg,#d4d4d4 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(-45deg,#d4d4d4 0 1.5px,transparent 1.5px 12px)}
+.hk-s1 .hk-fr{inset:7% 8%;background:#fff;box-shadow:0 0 0 1px #ccc}.hk-s1 .hk-in{inset:11% 13%}
+.hk-s1 .hk-h{background:linear-gradient(#e9e9e9,#d9d9d9);border:1px solid #bbb;box-shadow:2px 2px 4px rgba(0,0,0,.25);padding:6pt 8pt;margin-bottom:14pt}
+.hk-s1 .hk-t{font-size:12pt;font-weight:400}.hk-s1 .hk-n{font-size:14pt}.hk-s1 .hk-s{font-size:10.5pt}
+/* 2: מסגרת מעוטרת אפורה */
+.hk-s2 .hk-bg{background:#fff}.hk-s2 .hk-fr{inset:4.5%;border:9pt double #b9b9b9;outline:1px solid #999;outline-offset:-14pt}
+.hk-s2 .hk-in{inset:12% 13%}.hk-s2 .hk-t{font-size:16pt;margin-bottom:10pt}.hk-s2 .hk-n,.hk-s2 .hk-s{text-align:right;font-size:12pt}
+.hk-s2 .hk-d{text-align:left;margin-top:6pt}
+/* 3: נקי */
+.hk-s3 .hk-in{inset:11% 14%}.hk-s3 .hk-t{font-size:14pt;margin-bottom:4pt}.hk-s3 .hk-n{font-size:21pt;margin-bottom:8pt}
+.hk-s3 .hk-d{text-align:center;margin:10pt 0 14pt}.hk-s3 .hk-g{padding-inline-start:0;text-align:left;font-size:13pt}
+/* 4: ברכת אבות מעוטר */
+.hk-s4 .hk-fr{inset:5%;border:1px solid #b5b5b5;outline:3pt solid #ececec;outline-offset:-5pt}
+.hk-s4 .hk-fr::before,.hk-s4 .hk-fr::after{content:"❧";position:absolute;font-size:30pt;color:#c2c2c2;line-height:1}
+.hk-s4 .hk-fr::before{top:2pt;right:6pt}.hk-s4 .hk-fr::after{bottom:2pt;left:6pt;transform:rotate(180deg)}
+.hk-s4 .hk-in{inset:13% 14%}.hk-s4 .hk-t{font-size:17pt}.hk-s4 .hk-t::after{content:"❖ ─────── ❖";display:block;font:10pt var(--bf);color:#999;margin:2pt 0 10pt}
+.hk-s4 .hk-n,.hk-s4 .hk-s{text-align:right;font-size:11.5pt;font-weight:600}.hk-s4 .hk-d{text-align:left}
+/* שורות נוספות לכל הסגנונות */
+.hk .hk-z{text-align:right;font-size:9pt;font-weight:700;margin:0 0 6pt}.hk .hk-a{text-align:right;font-size:10.5pt;font-weight:600;margin-bottom:4pt}
+.hk .hk-sg{width:78pt;height:30pt;margin:6pt 0 0 auto;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+.hk .hk-sg svg{width:100%;height:100%;opacity:.7}.hk .hk-sg img{max-width:100%;max-height:100%;object-fit:contain}.hk .hk-sg:hover{outline:1px dashed rgba(44,74,138,.45)}
+.hk .hk-g{padding-inline-start:0;text-align:right}.hk-s3 .hk-g,.hk-s5 .hk-g{text-align:left}.hk-s3 .hk-sg,.hk-s5 .hk-sg{margin:6pt auto 0 0}
+.hk-s1 .hke{font-family:'FrankRuehl','Frank Ruehl CLM','David',serif!important}
+.hk-s2 .hke{font-family:'Narkisim','David','FrankRuehl',serif!important}
+.hk-s3 .hke{font-family:'Hadassah Friedlaender','Guttman Mantova','FrankRuehl',serif!important}
+.hk-s4 .hke{font-family:'Guttman Mantova','Narkisim','FrankRuehl',serif!important}
+.hk-s5 .hke{font-family:'David','David CLM','Times New Roman',serif!important}
+.hk-s6 .hke{font-family:'FrankRuehl','Frank Ruehl CLM','David','David CLM','Noto Serif Hebrew',serif!important}
+.hk .hk-n b{font-weight:700}.hk-s1 .hk-n b,.hk-s2 .hk-n b{font-size:1.15em}.hk-s3 .hk-n b{font-size:1.1em}
+@media print{.hk .hk-sg:not(.has){visibility:hidden}.hk .hk-sg:hover{outline:0}}
+.hk-s1 .hk-b,.hk-s2 .hk-b,.hk-s4 .hk-b,.hk-s5 .hk-b{font-size:10.5pt;line-height:1.7}
+.hk-s1 .hk-b,.hk-s2 .hk-b,.hk-s3 .hk-b,.hk-s4 .hk-b,.hk-s5 .hk-b{flex:0 1 auto}
+/* הקדמה: גופן, גודל ומיקום הטקסט לפי הדוגמה; העיטור מסביב נשאר כמו שהיה */
+.pf .pf-b{font-family:'Times New Roman','David','Frank Ruehl CLM',serif;font-size:11pt;line-height:1.62;text-align:justify;color:#111}
+.pf .pf-b p{margin:0 0 .45em;text-indent:16pt}.pf .pf-b b{font-weight:700}
+/* הערות שוליים: המשך רציף בין הערות ובין טורים */
+body .footnotes.c2 .fng .fn{break-inside:auto!important}
+.footnotes.run .fng{text-justify:inter-word}
+/* 6: מכתב הסכמה */
+.hk-s6 .hk-bg{background:#fff}.hk-s6 .hk-fr{display:none}
+.hk-s6 .hk-in{inset:10% 18% 11% 18%;font-family:'FrankRuehl','Frank Ruehl CLM','David','David CLM','Noto Serif Hebrew','Times New Roman',serif;line-height:1.7}
+.hk-s6 .hk-h{margin-bottom:20pt}
+.hk-s6 .hk-t{font-size:12pt;font-weight:700;margin-bottom:12pt}
+.hk-s6 .hk-n{font-size:10.5pt;font-weight:400;line-height:1.4}.hk-s6 .hk-n b{font-size:19pt;font-weight:700}
+.hk-s6 .hk-z{text-align:right;font-size:8.5pt;font-weight:700;margin:22pt 0 12pt}
+.hk-s6 .hk-a{text-align:right;font-size:10pt;font-weight:600;margin-bottom:8pt}
+.hk-s6 .hk-d{text-align:right;font-size:9pt;font-weight:600;margin-bottom:16pt}
+.hk-s6 .hk-b{flex:0 1 auto;font-size:11pt;font-weight:600;line-height:1.75;text-align:justify}
+.hk-s6 .hk-sg{width:84pt;height:34pt;margin:10pt 0 0 auto;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:3pt}
+.hk-s6 .hk-sg:hover{outline:1px dashed rgba(44,74,138,.45)}.hk-s6 .hk-sg svg{width:100%;height:100%;opacity:.7}.hk-s6 .hk-sg img{max-width:100%;max-height:100%;object-fit:contain}
+.hk-s6 .hk-g{font-size:10.5pt;font-weight:700;text-align:right;padding-inline-start:0;margin-top:0}
+@media print{.hk-s6 .hk-sg:not(.has){visibility:hidden}.hk-s6 .hk-sg:hover{outline:0}}
+/* 5: נייר מכתבים סרוק */
+.hk-s5 .hk-bg{background:#cfcfcf radial-gradient(circle at 30% 20%,#e2e2e2,transparent 60%),radial-gradient(circle at 80% 85%,#bdbdbd,transparent 55%)}
+.hk-s5 .hk-fr{inset:8% 9%;background:#fff;border-radius:26pt;box-shadow:0 0 0 1.5px #aaa,0 3px 10px rgba(0,0,0,.25)}
+.hk-s5 .hk-in{inset:13% 15%}.hk-s5 .hk-h{border-bottom:2px solid #444;padding-bottom:4pt;margin-bottom:10pt}
+.hk-s5 .hk-t{font-size:11pt;text-align:right;font-weight:400}.hk-s5 .hk-n{font-size:18pt}.hk-s5 .hk-s{font-size:9.5pt}
+.hk-card{border:1px solid var(--bd,#ccc);border-radius:8px;padding:8px;margin:8px 0}.hk-card .frow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#hkpanel.hkfloat{position:fixed;top:56px;left:14px;width:340px;max-height:80vh;overflow:auto;z-index:9000;background:#fff;color:#222;border:1px solid #bbb;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:8px;direction:rtl}#hkpanel.hkfloat[hidden]{display:none}
+.hkgp{width:170px;height:252px;position:relative;overflow:hidden;margin:0 auto;box-shadow:0 1px 6px rgba(0,0,0,.3);pointer-events:none}.hkgp .page{position:absolute!important;top:0;right:0;transform:scale(.289)!important;transform-origin:top right;width:441.024pt!important;height:653.622pt!important;box-shadow:none}
+/* ===== הקדמה (אחרי ההסכמות, לפני תוכן העניינים) ===== */
+.pf{background:#fff}.pf .pf-bg,.pf .pf-fr{position:absolute}.pf .pf-bg{inset:0;background:radial-gradient(circle at 18% 12%,#ededed,transparent 55%),radial-gradient(circle at 85% 88%,#c2c2c2,transparent 52%),radial-gradient(circle at 70% 25%,#e4e4e4,transparent 40%),#d6d6d6}
+.pf .pf-fr{inset:10% 13%;background:#fff;border-radius:30pt;box-shadow:0 0 0 1px #bdbdbd,0 0 0 5pt #e6e6e6,0 3px 10px rgba(0,0,0,.28)}
+.pf .pf-in{position:absolute;inset:15% 19%;display:flex;flex-direction:column;font:10.5pt/1.7 var(--bf);color:#222;direction:rtl}
+.pf .pfe{outline:none;min-height:1em;cursor:text;pointer-events:auto;user-select:text;-webkit-user-select:text;border-radius:3pt}
+.pf .pfe:hover{outline:1px dashed rgba(44,74,138,.45);outline-offset:2px}.pf .pfe:focus{outline:none}
+@media print{.pf .pfe:hover,.pf .pfe:focus{outline:0;background:none}}
+.pf .pf-t{font:700 19pt/1.3 var(--bfb);text-align:center;margin-bottom:10pt}
+.pf .pf-t::before,.pf .pf-t::after{content:"\00B7";margin:0 .35em}
+.pf .pf-s{font:700 11.5pt/1.5 var(--bfb);text-align:center;margin-bottom:14pt}
+.pf .pf-s:empty{display:none}
+.pf .pf-b{flex:1;min-height:0;overflow:hidden;text-align:justify}
+.pf .pf-b p,.pf .pf-b div{margin:0 0 .6em}
+.pf .pf-g{flex:none;font-weight:700;text-align:right;margin-top:6pt}
+.pfsel .gc{margin:6px}
+.pfchoice{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.pfchoice .gc{width:210px}
+.pfblank{width:170px;height:252px;margin:0 auto;background:#fafafa;border:1.5px dashed #bbb;display:flex;align-items:center;justify-content:center;color:#888;font-size:.85rem;text-align:center;padding:12px;box-sizing:border-box}

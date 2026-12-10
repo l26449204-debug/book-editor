@@ -1,0 +1,557 @@
+/* ==========================================================================
+   קובץ עיצוב לעיטורי הכותרות וקווי ההפרדה להערות שוליים (ללא תלות ברשת)
+   תומך ב-RTL (עברית), קנה מידה פרופורציונלי (--bn-scale / --fn-scale),
+   תצוגה מקדימה, עימוד, הדפסה, PDF וייצוא ל-Word
+   ========================================================================== */
+
+:root {
+  --ornament-max-width: 100%;
+  --ornament-grey-bg: rgba(232, 234, 237, 0.92);
+  --ornament-line-grey: #c3c6cb;
+  --ornament-line-light: #e4e4e4;
+  --ornament-text-color: #0a0a0a;
+}
+
+/* ==========================================================================
+   עיטור 1: באנר סימן מעוטר (כותרות 1, 2, 3 ופסקה בעיצוב מיוחד)
+   עיטור כתר לבן מובלט על קרטוש אפור + 7 פסי מסגרת כפולים מובלטים + רקע אפור נמוג
+   ========================================================================== */
+.ornament-banner,
+p.pd.pd-t-banner,
+body.tt-banner .page p.s-title:not(.pd-none),
+body.tt-banner #ed p.s-title:not(.pd-none),
+body.ss-banner .page p.s-sub:not(.pd-none),
+body.ss-banner #ed p.s-sub:not(.pd-none),
+body.ch-banner .page p.s-h3:not(.pd-none),
+body.ch-banner #ed p.s-h3:not(.pd-none),
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none),
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none),
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none),
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none),
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none),
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none) {
+  --bn-scale: var(--h1-bn-scale, 1);
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: var(--ornament-max-width) !important;
+  margin-top: calc(var(--tmt, 12pt) + 27pt * var(--bn-scale, 1)) !important;
+  margin-bottom: calc(var(--tmb, 8pt) + 27pt * var(--bn-scale, 1)) !important;
+  margin-inline: auto !important;
+  padding: calc(21pt * var(--bn-scale, 1)) calc(15pt * var(--bn-scale, 1)) calc(19pt * var(--bn-scale, 1)) !important;
+  text-align: center !important;
+  color: var(--h1-col, var(--tc, var(--ornament-text-color)));
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background: linear-gradient(
+    to left,
+    rgba(232, 234, 237, 0) 0%,
+    rgba(232, 234, 237, 0.78) 20%,
+    rgba(232, 234, 237, 0.92) 50%,
+    rgba(232, 234, 237, 0.78) 80%,
+    rgba(232, 234, 237, 0) 100%
+  ) !important;
+}
+
+/* גודל גופן פרופורציונלי לבאנר כותרת 1 */
+body.tt-banner .page p.s-title:not(.pd-none),
+body.tt-banner #ed p.s-title:not(.pd-none),
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none),
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none) {
+  --bn-scale: var(--h1-bn-scale, 1);
+  font-size: calc(var(--h1-sz, var(--ts, 18.5pt)) * var(--bn-scale, 1)) !important;
+  line-height: 1.2 !important;
+  color: var(--h1-col, var(--tc, #0a0a0a));
+}
+
+/* התאמת קנה מידה פרופורציונלי לכותרת 2 (קטנה יותר כברירת מחדל) */
+body.ss-banner .page p.s-sub:not(.pd-none),
+body.ss-banner #ed p.s-sub:not(.pd-none),
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none),
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none) {
+  --bn-scale: calc(var(--h2-bn-scale, 1) * 0.8);
+  margin-top: calc(var(--smt, 8pt) + 27pt * var(--bn-scale, 0.8)) !important;
+  margin-bottom: calc(var(--smb, 8pt) + 27pt * var(--bn-scale, 0.8)) !important;
+  font-size: calc(var(--h2-sz, var(--ss, 13.5pt)) * var(--h2-bn-scale, 1)) !important;
+  line-height: 1.24 !important;
+  color: var(--h2-col, #0a0a0a);
+}
+
+/* התאמת קנה מידה פרופורציונלי לכותרת 3 (קומפקטית יותר כברירת מחדל) */
+body.ch-banner .page p.s-h3:not(.pd-none),
+body.ch-banner #ed p.s-h3:not(.pd-none),
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none),
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none) {
+  --bn-scale: calc(var(--h3-bn-scale, 1) * 0.68);
+  margin-top: calc(var(--cmt, 6pt) + 27pt * var(--bn-scale, 0.68)) !important;
+  margin-bottom: calc(var(--cmb, 8pt) + 27pt * var(--bn-scale, 0.68)) !important;
+  font-size: calc(var(--h3-sz, var(--cs, 11.5pt)) * var(--h3-bn-scale, 1)) !important;
+  line-height: 1.26 !important;
+  color: var(--h3-col, #0a0a0a);
+}
+
+/* כתר SVG עליון ותחתון + 7 פסי מסגרת כפולים מובלטים — כולם מונעים ע"י --bn-scale */
+.ornament-banner::before,
+.ornament-banner::after,
+p.pd.pd-t-banner::before,
+p.pd.pd-t-banner::after,
+body.tt-banner .page p.s-title:not(.pd-none)::before,
+body.tt-banner .page p.s-title:not(.pd-none)::after,
+body.tt-banner #ed p.s-title:not(.pd-none)::before,
+body.tt-banner #ed p.s-title:not(.pd-none)::after,
+body.ss-banner .page p.s-sub:not(.pd-none)::before,
+body.ss-banner .page p.s-sub:not(.pd-none)::after,
+body.ss-banner #ed p.s-sub:not(.pd-none)::before,
+body.ss-banner #ed p.s-sub:not(.pd-none)::after,
+body.ch-banner .page p.s-h3:not(.pd-none)::before,
+body.ch-banner .page p.s-h3:not(.pd-none)::after,
+body.ch-banner #ed p.s-h3:not(.pd-none)::before,
+body.ch-banner #ed p.s-h3:not(.pd-none)::after,
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none)::before,
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none)::after,
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none)::before,
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none)::after,
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none)::before,
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none)::after,
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none)::before,
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none)::after,
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none)::before,
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none)::after,
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none)::before,
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none)::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  height: calc(40.5pt * var(--bn-scale, 1)) !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background-position:
+    center 0,
+    0 calc(17.25pt * var(--bn-scale, 1)),
+    0 calc(20.25pt * var(--bn-scale, 1)),
+    0 calc(22.125pt * var(--bn-scale, 1)),
+    0 calc(23.25pt * var(--bn-scale, 1)),
+    0 calc(25.125pt * var(--bn-scale, 1)),
+    0 calc(26.25pt * var(--bn-scale, 1)),
+    0 calc(29.25pt * var(--bn-scale, 1)) !important;
+  background-size:
+    min(calc(177pt * var(--bn-scale, 1)), 86%) calc(40.5pt * var(--bn-scale, 1)),
+    100% calc(3pt * var(--bn-scale, 1)),
+    100% calc(1.875pt * var(--bn-scale, 1)),
+    100% calc(0.9pt * var(--bn-scale, 1)),
+    100% calc(1.875pt * var(--bn-scale, 1)),
+    100% calc(0.9pt * var(--bn-scale, 1)),
+    100% calc(3pt * var(--bn-scale, 1)),
+    100% calc(1.125pt * var(--bn-scale, 1)) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 66'%3E%3Cdefs%3E%3Cfilter id='emb' x='-15%25' y='-20%25' width='130%25' height='150%25'%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='1.3' result='b1'/%3E%3CfeOffset dx='0' dy='0.9' result='o1'/%3E%3CfeFlood flood-color='%238c919a' flood-opacity='0.78' result='c1'/%3E%3CfeComposite in='c1' in2='o1' operator='in' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='s1'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M140 2 C131 2 126 11 119 16 C110 22 98 18 87 24 C77 29 66 28 57 34 C48 40 34 39 27 46 C22 51 25 60 36 60 L244 60 C255 60 258 51 253 46 C246 39 232 40 223 34 C214 28 203 29 193 24 C182 18 170 22 161 16 C154 11 149 2 140 2 Z' fill='%23e3e5e8'/%3E%3Cg filter='url(%23emb)'%3E%3Cpath fill='%23ffffff' d='M140 7 C142.2 12 142.8 18 140 22.5 C137.2 18 137.8 12 140 7 Z M138.5 22 C135 21 131.5 18 130.2 14.8 C129.6 13.3 131.3 12.6 132.4 13.8 C134 15.5 135.8 18 138.8 19.5 Z M141.5 22 C145 21 148.5 18 149.8 14.8 C150.4 13.3 148.7 12.6 147.6 13.8 C146 15.5 144.2 18 141.2 19.5 Z'/%3E%3Crect x='135.5' y='22.5' width='9' height='2.2' rx='1.1' fill='%23ffffff'/%3E%3Ccircle cx='140' cy='29' r='2.1' fill='%23ffffff'/%3E%3Cpath fill='%23ffffff' d='M140 34 C141.8 36.8 141.8 43 140 46.5 C138.2 43 138.2 36.8 140 34 Z'/%3E%3Ccircle cx='140' cy='51' r='2' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.9' d='M132 51 C124 51 121 43 121 35 C121 25 109 21 98 27 C87 33 86 47 96 51 C104 54 111 46 107 39 C104.5 34.8 98.5 35.5 98.5 40 C98.5 42.5 101 44 103 43'/%3E%3Cpath stroke-width='2.5' d='M90 50 C81 53 72 48 72 39.5 C72 32.5 62 30.5 56 36.5 C51 41.5 54 50.5 61.5 51 C66.5 51.3 68.5 46 65 43.2 C62.8 41.5 60 42.8 60.5 45'/%3E%3Cpath stroke-width='2.2' d='M52 50 C45 52 38 48.5 39 43.5 C40 39.5 45 39.5 46.2 43'/%3E%3Cpath stroke-width='1.9' d='M121 39 C117 39 114 43 116 47'/%3E%3C/g%3E%3Cg transform='translate(280,0) scale(-1,1)' fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.9' d='M132 51 C124 51 121 43 121 35 C121 25 109 21 98 27 C87 33 86 47 96 51 C104 54 111 46 107 39 C104.5 34.8 98.5 35.5 98.5 40 C98.5 42.5 101 44 103 43'/%3E%3Cpath stroke-width='2.5' d='M90 50 C81 53 72 48 72 39.5 C72 32.5 62 30.5 56 36.5 C51 41.5 54 50.5 61.5 51 C66.5 51.3 68.5 46 65 43.2 C62.8 41.5 60 42.8 60.5 45'/%3E%3Cpath stroke-width='2.2' d='M52 50 C45 52 38 48.5 39 43.5 C40 39.5 45 39.5 46.2 43'/%3E%3Cpath stroke-width='1.9' d='M121 39 C117 39 114 43 116 47'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(to left, transparent 0%, rgba(215, 218, 223, 0.75) 18%, rgba(215, 218, 223, 0.85) 82%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #ffffff 16%, #ffffff 84%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #c6c9cf 18%, #c6c9cf 82%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #ffffff 16%, #ffffff 84%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #c6c9cf 18%, #c6c9cf 82%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #ffffff 16%, #ffffff 84%, transparent 100%),
+    linear-gradient(to left, transparent 0%, rgba(190, 194, 200, 0.65) 18%, rgba(190, 194, 200, 0.65) 82%, transparent 100%) !important;
+  filter: none !important;
+}
+
+.ornament-banner::before,
+p.pd.pd-t-banner::before,
+body.tt-banner .page p.s-title:not(.pd-none)::before,
+body.tt-banner #ed p.s-title:not(.pd-none)::before,
+body.ss-banner .page p.s-sub:not(.pd-none)::before,
+body.ss-banner #ed p.s-sub:not(.pd-none)::before,
+body.ch-banner .page p.s-h3:not(.pd-none)::before,
+body.ch-banner #ed p.s-h3:not(.pd-none)::before,
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none)::before,
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none)::before,
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none)::before,
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none)::before,
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none)::before,
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none)::before {
+  top: calc(-26.25pt * var(--bn-scale, 1)) !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+.ornament-banner::after,
+p.pd.pd-t-banner::after,
+body.tt-banner .page p.s-title:not(.pd-none)::after,
+body.tt-banner #ed p.s-title:not(.pd-none)::after,
+body.ss-banner .page p.s-sub:not(.pd-none)::after,
+body.ss-banner #ed p.s-sub:not(.pd-none)::after,
+body.ch-banner .page p.s-h3:not(.pd-none)::after,
+body.ch-banner #ed p.s-h3:not(.pd-none)::after,
+body[data-h1-banner="banner"] .page p.s-title:not(.pd-none)::after,
+body[data-h1-banner="banner"] #ed p.s-title:not(.pd-none)::after,
+body[data-h2-banner="banner"] .page p.s-sub:not(.pd-none)::after,
+body[data-h2-banner="banner"] #ed p.s-sub:not(.pd-none)::after,
+body[data-h3-banner="banner"] .page p.s-h3:not(.pd-none)::after,
+body[data-h3-banner="banner"] #ed p.s-h3:not(.pd-none)::after {
+  bottom: calc(-26.25pt * var(--bn-scale, 1)) !important;
+  top: auto !important;
+  transform: scaleY(-1) !important;
+}
+
+/* כותרת ראשית + כותרת משנה מאוחדות בתוך אותו באנר (עם מספור אוטומטי "סימן / פרק" או ירידת שורה) */
+.v26-chnum-banner,
+.v26-banner-main {
+  display: block !important;
+  font-family: var(--v26-chnum-font, inherit);
+  font-size: calc(var(--v26-chnum-size, 1.25em) * 1);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--v26-chnum-color, inherit);
+  margin-bottom: calc(4.5pt * var(--bn-scale, 1));
+}
+.v26-banner-main {
+  font-family: inherit;
+  font-size: 1.22em;
+  color: inherit;
+}
+.v26-banner-sub {
+  display: block !important;
+  font-size: 0.66em !important;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+
+/* התאמה קומפקטית לתצוגה מקדימה בכרטיסי גלריה ופלטת עיצוב מיוחד */
+.v26-hd-prev p.pd.pd-t-banner,
+.pdp-p p.pd.pd-t-banner {
+  --bn-scale: 0.42 !important;
+  margin: 13px auto !important;
+  padding: 9px 8px 8px !important;
+  font-size: 11px !important;
+  line-height: 1.22 !important;
+}
+.v26-hd-prev p.pd.pd-t-banner .v26-banner-main {
+  font-size: 12.5px !important;
+  margin-bottom: 2px !important;
+}
+.v26-hd-prev p.pd.pd-t-banner .v26-banner-sub {
+  font-size: 8.5px !important;
+}
+
+/* ==========================================================================
+   עיטור 2: סרגל "באר מים" להערות שוליים (מפתח 'glow' לשמירת תאימות לאחור)
+   כנף לבנה מובלטת עם הילה אפורה, סלסול קליגרפי, 2 נקודות ופס כפול נמוג
+   ========================================================================== */
+.ornament-divider-glow {
+  --fn-scale: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fn-rule-w, 100%);
+  max-width: var(--ornament-max-width);
+  margin: 6pt auto;
+  min-height: calc(28pt * var(--fn-scale, 1));
+  gap: calc(3pt * var(--fn-scale, 1));
+  text-align: center;
+  color: var(--ornament-text-color);
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.ornament-divider-glow:empty,
+.ornament-divider-glow.orn-div-empty {
+  gap: 0;
+}
+
+.ornament-divider-glow .bm-title {
+  font-family: var(--fh, inherit);
+  font-size: calc(12.5pt * var(--fn-scale, 1));
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1.05;
+  padding: 0 calc(4.5pt * var(--fn-scale, 1));
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.ornament-divider-glow::before,
+.ornament-divider-glow::after,
+.ornament-divider-glow .bm-wing {
+  flex: 1 1 0;
+  height: calc(28pt * var(--fn-scale, 1));
+  min-width: calc(24pt * var(--fn-scale, 1));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto calc(28pt * var(--fn-scale, 1));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 265 46'%3E%3Cdefs%3E%3Cfilter id='glow' x='-12%25' y='-40%25' width='124%25' height='180%25'%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='2.4' result='b1'/%3E%3CfeFlood flood-color='%23818791' flood-opacity='0.82' result='c1'/%3E%3CfeComposite in='c1' in2='b1' operator='in' result='s1'/%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='0.75' result='b2'/%3E%3CfeFlood flood-color='%23686e78' flood-opacity='0.52' result='c2'/%3E%3CfeComposite in='c2' in2='b2' operator='in' result='s2'/%3E%3CfeMerge%3E%3CfeMergeNode in='s1'/%3E%3CfeMergeNode in='s2'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.72' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23000000'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect x='0' y='0' width='265' height='46' fill='url(%23fade)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)'%3E%3Cg filter='url(%23glow)' fill='%23ffffff'%3E%3Cpath d='M12 6 C3 14 3 32 12 40 C6.2 31.8 6.2 14.2 12 6 Z'/%3E%3Cg transform='translate(0,46) scale(1,-1)'%3E%3Cpath d='M67 6 C64 15.5 58 20.5 51 21 C41 21.5 37 11.5 27 11.5 C18.5 11.5 14.5 17.5 14.5 25 C14.5 33.5 19.5 39 26.5 39 C33 39 36.8 34.5 36.8 29 C36.8 23.5 33 21 29.2 21 C25.6 21 24.8 24.4 26.8 26.2 C28.2 27.4 30.2 26 29.8 24.3 C30.4 23.6 31.6 23.8 32.2 25 C33.4 27 33.6 27.8 33.6 29 C33.6 32.8 31 35.8 26.5 35.8 C22 35.8 18 31.5 18 25 C18 19.2 21.2 15.2 27 15.2 C35.5 15.2 40 23.8 51.5 23.5 C59.8 23.2 66.2 17 67 6 Z'/%3E%3Cpath d='M42 17.8 C50 20 55.2 25 55.2 31 C55.2 36.8 51.5 40 47.2 40 C43.2 40 40.5 37.4 40.5 34.4 C40.5 32 42.5 31 44.2 32.2 C45.4 33 45 35.2 43.8 35.3 C44.8 36.4 45.8 37 47.2 37 C50 37 52.2 34.4 52.2 31 C52.2 26 47.5 21.5 39.8 19 Z'/%3E%3C/g%3E%3Ccircle cx='63' cy='16.5' r='2.4'/%3E%3Crect x='64.5' y='15.4' width='198' height='2.2' rx='1.1'/%3E%3Ccircle cx='66' cy='28.5' r='2.4'/%3E%3Crect x='67.5' y='27.4' width='195' height='2.2' rx='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  filter: none;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* כאשר יש כנפיים מפורשות (bm-wing) — מכבים את pseudo-elements כדי למנוע כפילות */
+.ornament-divider-glow:not(.orn-has-wings)::before,
+.ornament-divider-glow:not(.orn-has-wings)::after {
+  content: "";
+}
+.ornament-divider-glow.orn-has-wings::before,
+.ornament-divider-glow.orn-has-wings::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ב-RTL: כנף ימנית (ראשונה) ללא היפוך, כנף שמאלית (שנייה) הפוכה */
+.ornament-divider-glow::before,
+.ornament-divider-glow .bm-wing-right {
+  transform: none;
+}
+.ornament-divider-glow::after,
+.ornament-divider-glow .bm-wing-left {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   עיטור 3: סרגל "הערות וביאורים" להערות שוליים (מפתח 'classic' לשמירת תאימות)
+   כנף אפור שטוח: סוגר עדין + סלסול קליגרפי + לולאה תחתונה + קווים כפולים נמוגים
+   ========================================================================== */
+.ornament-divider-classic {
+  --fn-scale: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fn-rule-w, 100%);
+  max-width: var(--ornament-max-width);
+  margin: 6pt auto;
+  min-height: calc(26pt * var(--fn-scale, 1));
+  gap: calc(2pt * var(--fn-scale, 1));
+  text-align: center;
+  color: var(--ornament-text-color);
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.ornament-divider-classic:empty,
+.ornament-divider-classic.orn-div-empty {
+  gap: 0;
+}
+
+.ornament-divider-classic .footnotes-title {
+  font-family: var(--fh, inherit);
+  font-size: calc(11pt * var(--fn-scale, 1));
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1.05;
+  padding: 0 calc(3.5pt * var(--fn-scale, 1));
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.ornament-divider-classic::before,
+.ornament-divider-classic::after,
+.ornament-divider-classic .fn-wing {
+  flex: 1 1 0;
+  height: calc(26pt * var(--fn-scale, 1));
+  min-width: calc(24pt * var(--fn-scale, 1));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto calc(26pt * var(--fn-scale, 1));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 46'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c3c6cb'/%3E%3Cstop offset='0.48' stop-color='%23c3c6cb' stop-opacity='0.82'/%3E%3Cstop offset='1' stop-color='%23c3c6cb' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='%23c3c6cb'%3E%3Cpath d='M13 5 C3.5 13 3.5 34 13 42 C6.6 33.8 6.6 13.2 13 5 Z'/%3E%3Cpath d='M86 3 C85.8 14.8 78 21.5 68.5 21.5 C54.5 21.5 46.5 10.2 31.5 10.2 C20.5 10.2 16 17 16 25.5 C16 34.5 21.2 40.2 28.5 40.2 C35.5 40.2 39.6 35.2 39.6 29.2 C39.6 23.2 35.6 20.6 31.6 20.6 C27.6 20.6 26.6 24.2 28.6 26.2 C30.2 27.6 32.4 26.2 31.9 24.3 C32.6 23.4 33.9 23.6 34.6 24.8 C36 26.8 36.2 27.8 36.2 29.2 C36.2 33.6 33.2 36.8 28.5 36.8 C23.5 36.8 19.6 32.2 19.6 25.5 C19.6 19 23.5 14.2 31.5 14.2 C44.5 14.2 53.5 24.2 69 24.2 C79.5 24.2 87 15.8 86 3 Z'/%3E%3Cpath d='M46.5 17.4 C55.5 19.8 61.2 24.8 61.2 31.2 C61.2 37.4 57.2 41 52.6 41 C48.2 41 45.2 38.2 45.2 35 C45.2 32.4 47.4 31.4 49.2 32.6 C50.5 33.6 50 35.8 48.8 35.9 C49.8 37 51 37.8 52.6 37.8 C55.6 37.8 58 35 58 31.2 C58 25.6 52.5 20.8 43.8 18.4 Z'/%3E%3C/g%3E%3Crect x='59.5' y='34.2' width='168' height='1.25' fill='url(%23g)'/%3E%3Crect x='59.5' y='37.5' width='168' height='1.25' fill='url(%23g)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.ornament-divider-classic:not(.orn-has-wings)::before,
+.ornament-divider-classic:not(.orn-has-wings)::after {
+  content: "";
+}
+.ornament-divider-classic.orn-has-wings::before,
+.ornament-divider-classic.orn-has-wings::after {
+  content: none !important;
+  display: none !important;
+}
+
+.ornament-divider-classic::before,
+.ornament-divider-classic .fn-wing-right {
+  transform: none;
+}
+.ornament-divider-classic::after,
+.ornament-divider-classic .fn-wing-left {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   התאמה לקו ההפרדה של הערות שוליים (.fnrule)
+   ========================================================================== */
+.page .footnotes .fnrule.ornament-divider-glow,
+.page .footnotes .fnrule.ornament-divider-classic,
+#meas .footnotes .fnrule.ornament-divider-glow,
+#meas .footnotes .fnrule.ornament-divider-classic {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--fn-rule-w, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: calc(25pt * var(--fn-scale, 1)) !important;
+  margin: 0 auto 4pt auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  font-family: var(--fh, inherit);
+  font-size: calc(10.5pt * var(--fn-scale, 1));
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.page .footnotes .fnrule.ornament-divider-glow.half,
+.page .footnotes .fnrule.ornament-divider-classic.half,
+#meas .footnotes .fnrule.ornament-divider-glow.half,
+#meas .footnotes .fnrule.ornament-divider-classic.half {
+  width: min(var(--fn-rule-w, 100%), 62%) !important;
+}
+
+.page .footnotes .fnrule.ornament-divider-glow.fnal-center,
+.page .footnotes .fnrule.ornament-divider-classic.fnal-center {
+  margin-inline: auto !important;
+}
+.page .footnotes .fnrule.ornament-divider-glow.fnal-left,
+.page .footnotes .fnrule.ornament-divider-classic.fnal-left {
+  margin-inline-start: auto !important;
+  margin-inline-end: 0 !important;
+}
+.page .footnotes .fnrule.ornament-divider-glow.fnal-right,
+.page .footnotes .fnrule.ornament-divider-classic.fnal-right {
+  margin-inline-start: 0 !important;
+  margin-inline-end: auto !important;
+}
+
+/* ==========================================================================
+   כותרת מפרידה (p.s-divhead) — כותרת עם טקסט במרכז קו מפריד מעוטר (בתוך טור או עמוד)
+   ========================================================================== */
+p.s-divhead {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: 6pt !important;
+  margin-bottom: 5pt !important;
+  min-height: 26pt !important;
+  gap: 5pt !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  font-family: var(--fh) !important;
+  font-size: var(--divhead-sz, 10.5pt) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--ornament-text-color, #0a0a0a);
+  box-sizing: border-box !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* ברירת מחדל לכותרת מפרידה: הערות וביאורים (קלאסי מעוטר) */
+p.s-divhead::before,
+p.s-divhead::after {
+  content: "";
+  flex: 1 1 0;
+  height: 24pt;
+  min-width: 28pt;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto 24pt;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 46'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c3c6cb'/%3E%3Cstop offset='0.48' stop-color='%23c3c6cb' stop-opacity='0.82'/%3E%3Cstop offset='1' stop-color='%23c3c6cb' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='%23c3c6cb'%3E%3Cpath d='M13 5 C3.5 13 3.5 34 13 42 C6.6 33.8 6.6 13.2 13 5 Z'/%3E%3Cpath d='M86 3 C85.8 14.8 78 21.5 68.5 21.5 C54.5 21.5 46.5 10.2 31.5 10.2 C20.5 10.2 16 17 16 25.5 C16 34.5 21.2 40.2 28.5 40.2 C35.5 40.2 39.6 35.2 39.6 29.2 C39.6 23.2 35.6 20.6 31.6 20.6 C27.6 20.6 26.6 24.2 28.6 26.2 C30.2 27.6 32.4 26.2 31.9 24.3 C32.6 23.4 33.9 23.6 34.6 24.8 C36 26.8 36.2 27.8 36.2 29.2 C36.2 33.6 33.2 36.8 28.5 36.8 C23.5 36.8 19.6 32.2 19.6 25.5 C19.6 19 23.5 14.2 31.5 14.2 C44.5 14.2 53.5 24.2 69 24.2 C79.5 24.2 87 15.8 86 3 Z'/%3E%3Cpath d='M46.5 17.4 C55.5 19.8 61.2 24.8 61.2 31.2 C61.2 37.4 57.2 41 52.6 41 C48.2 41 45.2 38.2 45.2 35 C45.2 32.4 47.4 31.4 49.2 32.6 C50.5 33.6 50 35.8 48.8 35.9 C49.8 37 51 37.8 52.6 37.8 C55.6 37.8 58 35 58 31.2 C58 25.6 52.5 20.8 43.8 18.4 Z'/%3E%3C/g%3E%3Crect x='59.5' y='34.2' width='168' height='1.25' fill='url(%23g)'/%3E%3Crect x='59.5' y='37.5' width='168' height='1.25' fill='url(%23g)'/%3E%3C/svg%3E");
+}
+
+p.s-divhead::before {
+  transform: none;
+}
+p.s-divhead::after {
+  transform: scaleX(-1);
+}
+
+/* כותרת מפרידה בסגנון באר מים (glow) */
+p.s-divhead[data-div-orn="glow"]::before,
+p.s-divhead[data-div-orn="glow"]::after {
+  height: 26pt;
+  background-size: auto 26pt;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 265 46'%3E%3Cdefs%3E%3Cfilter id='glow' x='-12%25' y='-40%25' width='124%25' height='180%25'%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='2.4' result='b1'/%3E%3CfeFlood flood-color='%23818791' flood-opacity='0.82' result='c1'/%3E%3CfeComposite in='c1' in2='b1' operator='in' result='s1'/%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='0.75' result='b2'/%3E%3CfeFlood flood-color='%23686e78' flood-opacity='0.52' result='c2'/%3E%3CfeComposite in='c2' in2='b2' operator='in' result='s2'/%3E%3CfeMerge%3E%3CfeMergeNode in='s1'/%3E%3CfeMergeNode in='s2'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.72' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23000000'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect x='0' y='0' width='265' height='46' fill='url(%23fade)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)'%3E%3Cg filter='url(%23glow)' fill='%23ffffff'%3E%3Cpath d='M12 6 C3 14 3 32 12 40 C6.2 31.8 6.2 14.2 12 6 Z'/%3E%3Cg transform='translate(0,46) scale(1,-1)'%3E%3Cpath d='M67 6 C64 15.5 58 20.5 51 21 C41 21.5 37 11.5 27 11.5 C18.5 11.5 14.5 17.5 14.5 25 C14.5 33.5 19.5 39 26.5 39 C33 39 36.8 34.5 36.8 29 C36.8 23.5 33 21 29.2 21 C25.6 21 24.8 24.4 26.8 26.2 C28.2 27.4 30.2 26 29.8 24.3 C30.4 23.6 31.6 23.8 32.2 25 C33.4 27 33.6 27.8 33.6 29 C33.6 32.8 31 35.8 26.5 35.8 C22 35.8 18 31.5 18 25 C18 19.2 21.2 15.2 27 15.2 C35.5 15.2 40 23.8 51.5 23.5 C59.8 23.2 66.2 17 67 6 Z'/%3E%3Cpath d='M42 17.8 C50 20 55.2 25 55.2 31 C55.2 36.8 51.5 40 47.2 40 C43.2 40 40.5 37.4 40.5 34.4 C40.5 32 42.5 31 44.2 32.2 C45.4 33 45 35.2 43.8 35.3 C44.8 36.4 45.8 37 47.2 37 C50 37 52.2 34.4 52.2 31 C52.2 26 47.5 21.5 39.8 19 Z'/%3E%3C/g%3E%3Ccircle cx='63' cy='16.5' r='2.4'/%3E%3Crect x='64.5' y='15.4' width='198' height='2.2' rx='1.1'/%3E%3Ccircle cx='66' cy='28.5' r='2.4'/%3E%3Crect x='67.5' y='27.4' width='195' height='2.2' rx='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  filter: none;
+}
+
+/* כותרת מפרידה בסגנון קו רגיל (line) */
+p.s-divhead[data-div-orn="line"]::before,
+p.s-divhead[data-div-orn="line"]::after {
+  height: 6pt;
+  min-width: 18pt;
+  background-image:
+    linear-gradient(90deg, transparent 0%, #b5b5b5 25%, #888888 100%),
+    linear-gradient(90deg, transparent 0%, #d0d0d0 25%, #aaaaaa 100%);
+  background-size:
+    100% 1.2pt,
+    100% 0.8pt;
+  background-position:
+    left 1pt,
+    left 4pt;
+  filter: none;
+}
+p.s-divhead[data-div-orn="line"]::before {
+  transform: scaleX(-1);
+}
+p.s-divhead[data-div-orn="line"]::after {
+  transform: none;
+}
+
+/* כותרת מפרידה ללא עיטור (none) */
+p.s-divhead[data-div-orn="none"]::before,
+p.s-divhead[data-div-orn="none"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ==========================================================================
+   אזור הערות שוליים ברוחב מלא (fn-fullwidth) וטורים (1 / 2 / 3 / 4)
+   ========================================================================== */
+.page .footnotes.fn-fullwidth {
+  clear: both;
+  box-sizing: border-box;
+}
+.page .footnotes .fng.cols3,
+#meas .footnotes .fng.cols3 {
+  column-count: 3 !important;
+  column-gap: 12pt !important;
+}
+.page .footnotes .fng.cols4,
+#meas .footnotes .fng.cols4 {
+  column-count: 4 !important;
+  column-gap: 10pt !important;
+}
+body.fnb-off .page sup.fnref.fb {
+  display: none !important;
+}
+body.fnb-off #ed sup.fnref.fb {
+  opacity: 0.4;
+}

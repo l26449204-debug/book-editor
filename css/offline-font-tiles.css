@@ -1,0 +1,1 @@
+.tile p::before,.tile p::after,#quick .tile p::before,#quick .tile p::after{content:none!important;display:none!important;background:none!important}

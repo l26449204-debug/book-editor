@@ -1,0 +1,11 @@
+
+#topbar #tb .rib>.rg:has(#quick){flex:1 1 auto!important;display:flex!important;flex-direction:row!important;gap:5px!important;padding:2px 12px!important}
+#topbar #tb .rib>.rg:has(#quick) .rr{display:flex!important;gap:5px!important;align-items:center;flex:1 1 auto;flex-wrap:nowrap}
+#topbar #tb #quick{flex:1 1 auto;display:flex;gap:5px}
+#topbar #tb #quick .tile{flex:1 1 0;width:auto!important;min-width:60px;height:40px!important;border-radius:6px;background:#fff}
+#topbar #tb #moreSt,#topbar #tb #pdb,#topbar #tb #orb,#topbar #tb #addDiv,#topbar #tb #v20NoFrontBtn{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:4px;background:#fff;color:#231f20;font-size:13px;font-weight:500;white-space:nowrap;flex:0 0 auto!important;cursor:pointer}
+#topbar #tb #moreSt:hover,#topbar #tb #pdb:hover,#topbar #tb #orb:hover,#topbar #tb #addDiv:hover,#topbar #tb #v20NoFrontBtn:hover{background:#e6eefb}
+#topbar #tb #v20NoFrontBtn.on{background:#e6e6e6;border-color:#777;color:#222;font-weight:700}
+#topbar #tb .rib>.rg:has(#pdb),#topbar #tb .rib>.rg:has(#addDiv){flex:0 0 auto!important;padding:2px 10px!important}
+#topbar #tb .rib>.rg:has(#addDiv) .rr{display:flex!important;gap:5px!important;flex-wrap:nowrap}
+#topbar #tb .rib>.rg:has(#au){display:none!important}

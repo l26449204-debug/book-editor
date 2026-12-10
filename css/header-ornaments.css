@@ -1,0 +1,26 @@
+
+/* כותרת עליונה מעוטרת (קו כסוף עם סלסולים בקצוות) */
+body .rh.rh-src.rh-orn{display:flex!important;justify-content:space-between!important;align-items:flex-end!important;gap:3cqw;padding-bottom:17pt!important;border:0!important;overflow:visible!important;position:relative}
+.rh-orn .ro{font-size:clamp(9pt,4cqw,15pt);font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:78%}
+.rh-orn .rp{font-size:clamp(7.5pt,3cqw,12pt);font-weight:700;flex:none;color:#222}
+.rh.rh-orn::before{content:"";position:absolute;left:30pt;right:30pt;bottom:6pt;height:4.5pt;border-radius:3pt;background:linear-gradient(#e6e6e6,#bdbdbd 55%,#f0f0f0);box-shadow:0 1.5pt 3pt rgba(0,0,0,.2)}
+.rh.rh-orn::after{content:"";position:absolute;left:-2pt;right:-2pt;bottom:0;height:17pt;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 26'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M2 13C8 2 24 0 32 9c6 7 0 14-7 12-5-2-4-8 1-8' stroke='%23a9a9a9' stroke-width='2.2'/%3E%3Cpath d='M3 12C9 4 22 3 29 10' stroke='%23fff' stroke-width='.9'/%3E%3Cpath d='M30 13H70' stroke='%23cfcfcf' stroke-width='3.6'/%3E%3C/g%3E%3C/svg%3E") left center/auto 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 26'%3E%3Cg transform='translate(70 0) scale(-1 1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M2 13C8 2 24 0 32 9c6 7 0 14-7 12-5-2-4-8 1-8' stroke='%23a9a9a9' stroke-width='2.2'/%3E%3Cpath d='M3 12C9 4 22 3 29 10' stroke='%23fff' stroke-width='.9'/%3E%3Cpath d='M30 13H70' stroke='%23cfcfcf' stroke-width='3.6'/%3E%3C/g%3E%3C/svg%3E") right center/auto 100% no-repeat}
+/* כותרות עליונות לתבניות המוכנות */
+body .rh.rh-src.rh-sl{border-bottom:.7pt solid #777;padding-bottom:2pt;margin-top:-1pt}
+.rh-sl .rb{font-size:clamp(7.5pt,3.4cqw,12pt);max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.rh-sl .rd{font-size:clamp(7.5pt,3.4cqw,12pt);margin:0 .5em;color:#111;font-weight:700;flex:none}
+.rh-sl .rc{font-size:clamp(7.5pt,3.4cqw,12pt);font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start;color:#111}
+.rh-sl .rc.e{text-align:end}
+.rh-sl .rp{font-size:clamp(8pt,3.6cqw,13pt);font-weight:700;flex:none;color:#111}
+body .rh.rh-src.rh-bg{display:flex!important;align-items:flex-end!important;border:0;gap:1.6cqw;overflow:visible}
+.rh-bg .rg1{font-size:clamp(14pt,8cqw,30pt);font-weight:900;color:#000;white-space:nowrap;line-height:1;letter-spacing:-.01em;flex:none;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.rh-bg .rsy{font-size:clamp(9pt,3.6cqw,14pt);color:#222;flex:none;line-height:1;padding-bottom:.18em}
+.rh-bg .rsb{font-size:clamp(7.5pt,3.2cqw,12pt);font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#222;padding-bottom:.12em}
+.rh-bg .rp{font-size:clamp(8pt,3.6cqw,13pt);font-weight:700;flex:none;color:#111;padding-bottom:.12em}
+/* מרווח מילים וראש עמוד גדול יותר (סגנון הלכה) */
+.mc p,.pv p,#ed p{word-spacing:var(--wsp,0em)}
+.rh-daf .rw{font-size:clamp(8pt,5cqw,21pt)}
+/* תוכן עניינים: פרקים עם נקודות ותתי-נושאים ברצף */
+.toc-chap .toc-row.k-title{font-weight:700;font-size:12pt;margin-top:11pt}
+.toc-subs{text-align:right!important;text-align-last:right!important;word-spacing:normal!important;font-size:10.5pt;line-height:1.8;margin:2pt 0 8pt;color:#111;direction:rtl}
+.toc-subs .toc-sep{margin:0 .35em;font-size:.95em;color:#666;white-space:nowrap}

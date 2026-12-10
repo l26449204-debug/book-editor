@@ -1,0 +1,13 @@
+/* הזזה נפרדת לכותרת הראשית (מראש העמוד) ולכותרת התחתונה (מחבר ומהדורה מתחתית העמוד) */
+/* תאימות לאחור: --cvdy הישן ממופה אוטומטית ל---cvdy-top */
+.page.cvc .cvx-g1,
+.page.cvc .cvph-t,
+.page.cvc .cvph-b,
+.page.cvc .pill.cov .ct,
+.page.cvc .pill.cov .cs{translate:0 var(--cvdy-top,var(--cvdy,0pt))}
+
+.page.cvc .cvx-g2,
+.page.cvc .cvph-f,
+.page.cvc .cvph-lg,
+.page.cvc .pill.cov .ca,
+.page.cvc .pill.cov .ce{translate:0 var(--cvdy-bot,0pt)}

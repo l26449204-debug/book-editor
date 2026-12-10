@@ -1,0 +1,5 @@
+
+#topbar #rtabs>#btnGuide,#topbar #rtabs>button.rt,#topbar #rtabs>#btnIO,#topbar #rtabs>#galbtn,#topbar #rtabs>#btnReport{height:30px!important;padding:0 14px!important;border-radius:3px!important;font-size:13.5px!important;font-weight:500!important;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+#topbar #rtabs>#btnGuide,#topbar #rtabs>button.rt:not(.v20-report-blink):not(.v20-pub-pulse):not(.v26-ctx-tbl),#topbar #rtabs>#btnIO,#topbar #rtabs>#galbtn,#topbar #rtabs>#btnReport:not(.v20-report-blink){color:#222!important;border:1px solid #b5b5b5!important;background:#f4f4f4!important;box-shadow:none!important}
+#topbar #rtabs>#btnGuide:hover,#topbar #rtabs>button.rt:not(.v20-report-blink):not(.v20-pub-pulse):not(.v26-ctx-tbl):hover,#topbar #rtabs>#btnIO:hover,#topbar #rtabs>#galbtn:hover,#topbar #rtabs>#btnReport:not(.v20-report-blink):hover{background:#e6e6e6!important}
+#topbar #rtabs>button.rt.on{background:#d9d9d9!important;border-color:#777!important;font-weight:700!important}

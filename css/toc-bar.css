@@ -1,0 +1,13 @@
+
+
+#tocbar{position:fixed;z-index:100002;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.2);padding:6px 8px;display:flex;gap:6px;align-items:center;direction:rtl;font-size:12px}
+#tocbar[hidden]{display:none}#tocbar select{max-width:150px;font:inherit;padding:2px 4px}#tocbar input{width:52px;font:inherit;padding:2px 4px}
+#btnNP{white-space:nowrap}
+@media print{
+html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+main{display:block!important;padding:0!important;margin:0!important;background:#fff!important;height:auto!important;overflow:visible!important}
+#viewCol,#pagesWrap,#pages{padding:0!important;margin:0!important;height:auto!important;max-height:none!important;overflow:visible!important;background:none!important}
+#pages>.page:last-child{break-after:auto!important;page-break-after:auto!important}
+#meas,#tocbar,#tipstack,#rtip{display:none!important}
+.page:has(.empty-cta){display:none!important}
+}

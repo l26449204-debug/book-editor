@@ -1,0 +1,7 @@
+
+#ed p.s-boxt,#ed p.s-box{cursor:text;user-select:text;-webkit-user-select:text}
+#ed p.s-boxt:hover,#ed p.s-box:hover{outline:1px dashed rgba(24,90,189,.28);outline-offset:1px}
+#ed img.book-image{display:block;max-width:100%;height:auto;cursor:pointer;outline:1px dashed transparent;outline-offset:2px}
+#ed img.book-image:hover{outline-color:#7b9ac7}
+.mc img.book-image,.pv img.book-image{display:block;max-width:100%;height:auto;break-inside:avoid}
+@media print{#ed img.book-image{outline:0}}
