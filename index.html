@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עורך ספרים</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css" id="ui">
+<link rel="stylesheet" href="css/docmode.css" id="docmode">
+<link rel="stylesheet" href="css/ribbon.css">
+<link rel="stylesheet" href="css/ornaments.css" id="asset-ornaments-images">
+<link rel="stylesheet" href="css/covers-and-gallery.css" id="ribbon">
+<link rel="stylesheet" href="css/v9-styles.css" id="v9">
+<script src="assets/font-assistant.js"></script>
+<link rel="stylesheet" href="css/otz-theme.css" id="otz-theme">
+<style id="ucss"></style>
+<script src="assets/font-freeserif.js"></script>
+<link rel="stylesheet" href="css/offline-font-tiles.css">
+<link rel="stylesheet" href="css/ai-ui.css" id="ai-ui">
+<link rel="stylesheet" href="css/haskamot.css" id="hkcss">
+<link rel="stylesheet" href="css/topbar-buttons.css">
+<link rel="stylesheet" href="css/cover-shift.css" id="cover-shift">
+<link rel="stylesheet" href="css/toc-bar.css" id="v54x">
+<link rel="stylesheet" href="css/header-ornaments.css" id="v55x">
+<link rel="stylesheet" href="css/tidy-hide.css" id="tidy-hide">
+<link rel="stylesheet" href="css/row-tidy.css" id="row-tidy">
+<link rel="stylesheet" href="css/header-tidy.css" id="header-tidy">
+<script src="assets/head-css-cache.js"></script>
+<link rel="stylesheet" href="css/box-image-fix.css" id="v19-box-image-fix">
+<link rel="stylesheet" href="css/gallery-header-choices.css" id="gallery-order-and-header-choices">
+<link rel="stylesheet" href="css/header-source-styles.css" id="header-source-styles">
+<link rel="stylesheet" href="css/font-catalog.css" id="font-subs-style">
+<link rel="stylesheet" href="css/v20-features.css" id="v20-fixes-css">
+<link rel="stylesheet" href="css/v26-enhancements.css" id="v26-all-items-css">
+<link rel="stylesheet" href="css/ornaments-inline.css" id="asset-ornaments-inline">
+<link rel="stylesheet" href="css/ornament-dividers.css" id="ornament-dividers-css">
+<link rel="stylesheet" href="css/automation-center.css" id="v27-automation-css">
+</head>
+<body data-tab="edit" class="no-editcol two-pages">
+<header class="top">
+  <h1>עורך ספרים <small id="ver" style="font-size:.55em;font-weight:400;color:var(--mut)">גרסה 6.0.13</small></h1>
+  <div id="osw"><input id="osrch" type="search" autocomplete="off" placeholder="🔍 חיפוש אפשרות (למשל: גופנים, שוליים…)" aria-label="חיפוש אפשרות בתוכנה"><div id="osres" hidden=""></div></div>
+  <button class="btn" id="galbtn" title="כל העיצובים בדף אחד, עם דוגמאות – לוחצים על דוגמה והיא מוחלת בספר">גלריית עיצובים</button>
+  <button class="btn pri" id="print">PDF</button>
+  <button class="btn" id="word">שמירה ל-Word</button>
+  <input type="file" id="file" accept=".json,application/json" hidden="">
+  <button class="btn" id="save" title="שמירת הפרויקט לקובץ במחשב">שמירת פרויקט</button><button class="btn" id="load" title="פתיחת פרויקט שנשמר בעבר">פתיחת פרויקט</button><button class="btn" id="new" title="התחלת ספר חדש וריק">ספר חדש</button>
+  <input type="file" id="wfile" accept=".docx" hidden="">
+  <span id="count" style="font-size:.85rem;color:var(--mut)"></span>
+  <div id="tabs"><button class="btn on" data-t="edit">עריכה</button><button class="btn" data-t="pages">עמודים</button></div>
+</header>
+<main>
+<div id="editCol">
+  <nav id="side" aria-label="חלקי העורך">
+    <button class="on" data-p="c">כתיבה</button>
+    <button data-p="d">מראה הספר</button>
+    <button data-p="l">פריסה</button>
+    <button data-p="r">הפניות</button>
+    <button data-p="v">שער</button><button data-p="h">הסכמות</button>
+    <button data-p="a">עוזר AI</button><button data-p="x">אפשרויות נוספות</button>
+  </nav>
+
+  <section class="sp" id="spc" data-p="c">
+    <div id="hello"><b>איך מתחילים?</b> ① ייבוא מ-Word או הדבקה &nbsp;② בחירת סגנון לכל פסקה &nbsp;③ שמירה ל-Word או PDF. <button class="btn" id="helloX">הבנתי ✕</button></div>
+    <div id="tb" class="more">
+      <div class="rib">
+        <div class="rg"><div class="rr"><button class="btn" id="bundo" title="ביטול (Ctrl+Z)"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"></path></svg></button><button class="btn" id="bredo" title="שחזור (Ctrl+Y)"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"></path></svg></button><span style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:2px"><button class="btn" id="v2fn" title="הערת שוליים א׳ (Alt+1)"><span class="ict" style="color:#7a3fa6;font-weight:700">A<sup>1</sup></span> הערה א׳</button><button class="btn" id="v2fnb_tb" title="הערת שוליים ב׳ (Alt+2)"><span class="ict" style="color:#0d5a8a;font-weight:700">B<sup>1</sup></span> ב׳</button></span><button class="btn" id="v2box" title="תיבה מוכנה"><svg class="ic p" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 10h8M8 14h5"></path></svg> תיבה מוכנה</button></div><div class="rl">פעולות</div></div>
+        <div class="rg"><div class="rr"><select id="cfont" title="גופן פעיל: מציג ומשנה את הגופן של הפסקה או המילים המסומנות (ואם הסמן מחוץ לטקסט – את גופן ברירת המחדל של כל הספר)"></select><input id="cbs" type="number" min="7" max="18" step="0.25" title="גודל גופן פעיל (נק׳): מציג ומשנה את גודל הפסקה או המילים המסומנות (ואם הסמן מחוץ לטקסט – את גודל הטקסט של כל הספר)"></div>
+          <div class="rr"><button class="btn" id="bb" title="מודגש (Ctrl+B)"><span class="ict" style="color:#185abd;font-weight:900">B</span></button><button class="btn" id="b2" title="הדגשה 2 (Ctrl+I)"><span class="ict" style="color:#c00000;font-weight:700;font-family:serif">A</span></button><button class="btn" id="sm" title="קטן (Ctrl+U)"><span class="ict" style="color:#107c41;font-size:.75em;font-weight:700">A</span></button><button class="btn" id="brk" title="הקטנת מראי מקומות: כל טקסט שבתוך סוגריים עגולים או מרובעים יהפוך לטקסט קטן. אם יש טקסט מסומן, הפעולה תחול רק עליו; אחרת על כל הספר">( )</button></div><div class="rl" title="גופן וגודל פעיל לפסקה הנוכחית או לכל הספר (להחרגה מקומית עם אפשרות ניקוי ראו קבוצת «החרגה מקומית»)">גופן וגודל פעיל</div></div>
+        <div class="rg"><div class="rr"><select id="bktype" title="התאמה מהירה של העיצוב לפי סוג הספר (גופן, גודל, שוליים, כותרות 1–3, שער ועמוד פרטים)"><option value="">סוג הספר…</option><option value="halacha">הלכה ופסק</option><option value="chabura">חידושים ועיון</option><option value="likutim">תפילה וליקוטים</option><option value="chassidus">חסידות</option><option value="tm1">תבנית 1: הלכה עם ביאור תחתון</option><option value="tm2">תבנית 2: קונטרס דו-טורי קלאסי</option><option value="tm3">תבנית 3: מערכות וביאורים (כותרת מודגשת)</option><option value="tm4">תבנית 4: חבורה ושיעורים דו-טורי</option><option value="kuntres_iyun">תבנית 5: קונטרס A4 דו-טורי</option></select><select id="ccols" class="adv" title="מספר טורים בעמוד (מסונכרן עם הגדרת הטורים בגלריה ובפריסה)"><option value="1">טור 1</option><option value="2">2 טורים</option></select><button class="btn" id="w1b" title="פסקה ברוחב מלא (פורשת על פני שני הטורים)"><svg class="ic g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v7H4zM4 16h16M4 20h16"></path></svg></button></div>
+          <div class="rr"><button class="btn" id="calj" title="מיושר (לפסקה הנבחרת)"><svg class="ic g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></button><button class="btn" id="cals" title="לימין (לפסקה הנבחרת)"><svg class="ic g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"></path></svg></button><button class="btn" id="calm" title="למרכז (לפסקה הנבחרת)"><svg class="ic g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M8 10h8M4 14h16M8 18h8"></path></svg></button><button class="btn" id="caln" title="לשמאל (לפסקה הנבחרת)"><svg class="ic g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"></path></svg></button><button class="btn adv" id="fx" title="תיקון סוגריים"><svg class="ic o" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C6 4 6 8 6 12s0 8 3 8M15 4c3 0 3 4 3 8s0 8-3 8"></path></svg></button><button class="btn adv" id="fx2" title="הפיכת כל הסוגריים בפסקה (סוגריים הפוכים)"><span class="ict" style="color:#d83b01;font-weight:700">⇄()</span></button><button class="btn adv" id="nib" title="ביטול / החזרת הזחת השורה הראשונה בפסקה"><span class="ict" style="color:#107c41">¶⇥</span></button><button class="btn adv" id="fwdbtn" aria-label="חלון מילה 1" title="חלון מילה 1 — חלון מתחת למילה הראשונה (השורה השנייה נכנסת מתחת למילה הראשונה). לחיצה מפעילה/מבטלת לפסקה הנבחרת, Shift+לחיצה לכל הספר"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke:none" aria-hidden="true"><rect x="12.5" y="3" width="8.5" height="8.5" rx="1.6" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.7"></rect><text x="16.75" y="9.8" font-size="8" font-weight="800" fill="#1e293b" stroke="none" text-anchor="middle" font-family="serif">א</text><line x1="3" y1="6.5" x2="10" y2="6.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"></line><line x1="3" y1="11.5" x2="10" y2="11.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"></line><line x1="3" y1="16.5" x2="21" y2="16.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"></line><line x1="6" y1="20.5" x2="21" y2="20.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"></line></svg></button><button class="btn adv" id="fwbtn" aria-label="הדגש מילה 1" title="הדגש מילה 1 — הדגשת המילה הראשונה בפסקה בלבד (ללא חלון מתחתיה) — הפעלה / ביטול לפסקה הנבחרת"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke:none" aria-hidden="true"><rect x="4" y="2.5" width="16" height="13" rx="2.5" fill="#dbeafe" stroke="none"></rect><text x="12" y="13" font-size="13" font-weight="900" fill="#185abd" stroke="none" text-anchor="middle" font-family="serif">א</text><rect x="3.5" y="17.5" width="17" height="3.5" rx="1.75" fill="#185abd" stroke="none"></rect></svg></button><button class="btn adv" id="lcbtn" title="שורה אחרונה ממורכזת בפסקה הנבחרת (הפעלה / ביטול)"><span class="ict" style="font-weight:700">≡·</span></button></div><div class="rl">פסקה</div></div>
+        <div class="rg adv"><div class="rr"><select id="xfont" title="החרגת גופן מקומית: החלת גופן חריג על מילים מסומנות בלבד (או פסקה שלמה), שניתן לבטל בלחיצה על «נקה החרגה»"></select><input id="xsize" type="number" min="5" max="80" step="0.5" placeholder="גודל חריג" title="החרגת גודל מקומית (5–80 נק׳): החלת גודל חריג על מילים מסומנות בלבד, שניתן לבטל בלחיצה על «נקה החרגה»"></div><div class="rr"><button class="btn" id="xclr" title="ביטול החרגת גופן/גודל בטקסט המסומן או בפסקה והחזרה לגופן הספר">נקה החרגה</button></div><div class="rl" title="הבדל מול «גופן וגודל פעיל»: כאן קובעים או מנקים החרגה מקומית למילים ספציפיות (טווח רחב 5–80 נק׳)">החרגה מקומית</div></div>
+        <div class="rib-break" aria-hidden="true"></div>
+        <div class="rg"><div class="rr"><span id="quick"></span><button class="btn" id="autoH" title="סריקת הטקסט וזיהוי אוטומטי של כותרת 1, 2 ו-3 לפי מילות מפתח (סימן, פרק, סעיף…), אותיות מונים, שורות קצרות ומודגשות">זיהוי כותרות</button><button class="btn" id="moreSt" aria-expanded="false" title="כל הסגנונות">עוד ▾</button></div><div class="rl">סגנונות</div></div>
+        <div class="rg"><div class="rr"><button class="btn" id="pdb" aria-expanded="false" title="עיצוב מיוחד לפסקה אחת: מסגרת, רקע או עיטור, בלי קשר לעיצוב הכותרות הכללי">עיצוב מיוחד ▾</button><button class="btn" id="orb" aria-expanded="false" title="הוספת עיטור או קו עצירה בסוף קטע">עיטור ❖ ▾</button></div><div class="rl">עיצוב אישי</div></div>
+      </div>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <div id="pal" hidden=""></div><div id="pdpal" class="xpal" hidden=""></div><div id="orpal" class="xpal" hidden=""></div>
+    </div>
+    <div id="edwrap"><div id="ed" contenteditable="true" spellcheck="false"></div></div>
+    <div id="fnEditorPreview" class="fn-editor-preview shut">
+      <div class="fn-editor-title" id="fnTog" title="הצגה / הסתרה">הערות שוליים ▸</div>
+      <div id="fnEditorItems"></div>
+    </div>
+    <div class="foot">
+      <label class="chk"><input type="checkbox" id="au"> אחרי כותרת, Enter עובר אוטומטית לסגנון הבא</label>
+      <details id="hlp"><summary>עזרה וקיצורי מקשים</summary>
+        <div class="hb">
+          <p><b>פסקה או מילים?</b> כפתורי «פסקה» משנים את כל הפסקה שהסמן נמצא בה, או את כל הפסקאות שסימנתם. כפתורי «מילים» משנים רק את הטקסט המסומן.</p>
+          <ul>
+            <li><kbd dir="ltr">Ctrl+B</kbd> מודגש, <kbd dir="ltr">Ctrl+I</kbd> הדגשה 2, <kbd dir="ltr">Ctrl+U</kbd> קטן</li>
+            <li><kbd dir="ltr">Ctrl+Z</kbd> ביטול, <kbd dir="ltr">Ctrl+Y</kbd> שחזור (מבטלים גם שינויי סגנון)</li>
+            <li>לתיקון סוגריים בכל הספר: <kbd dir="ltr">Ctrl+A</kbd> ואז «תיקון סוגריים»</li>
+          </ul>
+          <p>הדבקה נכנסת כטקסט נקי, וסוגריים הפוכים מתוקנים בה אוטומטית.</p>
+          <p><b>טור אחד:</b> בעימוד בשני טורים, סמנו פסקאות ולחצו «טור אחד». הן יעומדו ברוחב מלא בעמוד נפרד (פס ירוק בצד הפסקה בעורך). לחיצה נוספת מבטלת.</p>
+          <p><b>שער חלק:</b> כתבו בשורה את שם החלק ובחרו בסגנון «שער חלק». השורה תהפוך לעמוד שער נפרד.</p>
+          <p><b>ייבוא מ-Word:</b> <b>***טקסט***</b> = כותרת 3, <b>****טקסט****</b> = כותרת 1, "כותרת 1" = כותרת 1, "כותרת 2" = כותרת 2, "כותרת 3" = כותרת 3, "ציטוט" או "הגדל כניסה" = ציטוט, מודגש = מודגש. גם הגופן המקורי של הקובץ נשמר. הקובץ מתווסף בסוף התוכן; להתחלה נקייה לחצו «ספר חדש».</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sp" data-p="d" hidden="">
+    <div class="frow" style="margin:0 0 10px"><button class="btn pri" type="button" data-gal="gal-title" style="width:100%">גלריית עיצובים – בחירה בלחיצה מדוגמאות</button></div>
+    <div class="grp" data-open-x="" id="hgrp">
+      <h3>כותרות</h3>
+      <div class="pv hp" aria-hidden="true"><p class="s-title">כותרת 1</p><p class="s-sub">כותרת 2</p><p class="s-h3">כותרת 3</p></div>
+      <div class="hblk"><h4>כותרת 1</h4>
+        <div class="grid2">
+          <label class="f">גופן וקו<select id="ht"><option value="thin">גדולה ודקה</option><option value="bold">מודגשת רגילה</option><option value="huge">מודגשת וגדולה</option><option value="under">מודגשת עם קו תחתון</option></select></label>
+          <label class="f">מסגרת ועיצוב<select id="tst"><option value="">לפי ההגדרה הרגילה</option><option value="flo">עיטור מסולסל מעל ומתחת</option><option value="dbl">קו כפול מעל ומתחת</option><option value="stripe">פס עבה מעל וקו דק מתחת</option><option value="box">מסגרת עגולה דקה</option><option value="dbox">מסגרת כפולה</option><option value="shade">רקע אפור בהיר</option><option value="dark">רקע כהה וטקסט לבן</option><option value="glow">תווית מוצללת מתאדה</option><option value="dia">מעוינים בצדדים</option><option value="line">קווים בצדדים</option><option value="und2">קו תחתון כפול</option><option value="corn">פינות מסגרת</option><option value="pill">סגלגל אפור</option><option value="orn">עיטור סימטרי בצדדים</option><option value="ornline">עיטור וקו תחתון</option></select></label>
+        </div></div>
+      <div class="hblk"><h4>כותרת 2</h4>
+        <div class="grid2">
+          <label class="f">גופן וקו<select id="hb"><option value="pill">תווית אפורה מעוגלת</option><option value="under">מודגשת עם קו תחתון</option><option value="plain">מודגשת בלבד</option><option value="bar">פס בצד</option><option value="orn">עיטור סימטרי בצדדים</option></select></label>
+          <label class="f">מסגרת ועיצוב<select id="sbs"><option value="">לפי ההגדרה הרגילה</option><option value="grey">אפור גדול עם קו דק</option><option value="pill2">סגלגל עם מסגרת</option><option value="bar2">פס עבה בצד</option><option value="dot">קו תחתון מקווקו</option><option value="center">ממורכז עם קווים בצדדים</option><option value="box">מסגרת מלבנית</option><option value="dark">תווית כהה</option><option value="dia">מעוין לפני הטקסט</option><option value="spaced">אותיות מרווחות</option><option value="und2">קו תחתון כפול</option><option value="shade">רקע בהיר עם פס בצד</option></select></label>
+        </div></div>
+      <div class="hblk"><h4>כותרת 3</h4>
+        <div class="grid2">
+          <label class="f">גופן וקו<select id="hc"><option value="dots">נקודות בצדדים</option><option value="lines">קווים בצדדים</option><option value="under">קו תחתון</option><option value="plain">ללא קישוט</option></select></label>
+          <label class="f">מסגרת ועיצוב<select id="chs"><option value="">לפי ההגדרה הרגילה</option><option value="flo">עיטור מסולסל מעל ומתחת</option><option value="dbl">קו כפול מעל ומתחת</option><option value="box">מסגרת</option><option value="shade">רקע אפור בהיר</option><option value="dark">רקע כהה וטקסט לבן</option><option value="stripe">פס עבה מעל וקו דק מתחת</option><option value="dbox">מסגרת כפולה</option><option value="glow">תווית מוצללת מתאדה</option><option value="dia">מעוינים בצדדים</option><option value="line">קווים בצדדים</option><option value="und2">קו תחתון כפול</option><option value="corn">פינות מסגרת</option><option value="pillc">סגלגל אפור</option></select></label>
+        </div>
+        </div>
+      <div class="frow" style="margin-top:8px"><button class="btn" type="button" data-gal="gal-title">גלריית כותרות עם דוגמאות</button></div>
+      <p class="hint">«גופן וקו» קובע את הגודל והמשקל. «מסגרת ועיצוב» מוסיף מסגרת, רקע ועיטור וגובר על ההגדרה שלידו. «לפי ההגדרה הרגילה» מבטל אותו. לפסקה אחת אפשר לתת עיצוב שונה: בכתיבה ← «עיצוב מיוחד».</p>
+    </div>
+    <div class="grp" data-open-x=""><h3>הערות שוליים (קו וטורים)</h3>
+      <label class="f">הקו מעל הערות השוליים<select id="fnst"><option value="line">קו פשוט</option><option value="lbl">כותרת «הערות והוספות» עם קו מקווקו</option></select></label><label class="f" style="margin-top:6px">מספר הטורים בהערות השוליים<select id="fnc"><option value="">טור אחד</option><option value="2">2 טורים</option><option value="3">3 טורים</option><option value="4">4 טורים</option></select></label><p class="hint">שני טורים חוסכים מקום כשההערות קצרות. בקובץ Word ההערות נשארות בטור אחד.</p></div>
+    <div class="grp">
+      <h3>גופנים</h3>
+      <div id="fontRoles"></div>
+      <details class="adv"><summary>הוספת גופן אחר מהמחשב</summary>
+        <label class="f">שם הגופן, בדיוק כפי שהוא מופיע במחשב<input id="fadd" dir="ltr" list="fdl" autocomplete="off" placeholder="David / Frank Ruehl CLM / Miriam"></label>
+        <datalist id="fdl"></datalist>
+        <label class="f" style="margin-top:6px">החל מיד על<select id="fapply"><option value="body">גופן הטקסט</option><option value="head">גופן הכותרות</option><option value="hdr">ראש העמוד והמספרים</option><option value="em">הדגשה 2</option><option value="cv">גופן השער</option><option value="">לא להחיל, רק להוסיף לרשימה</option></select></label>
+        <div class="frow">
+          <button class="btn" id="faddS" type="button">הוסף גופן</button>
+          <button class="btn" id="fall" type="button">טען את כל גופני המחשב</button>
+        </div>
+        <div class="frow" style="margin-top:8px">
+          <button class="btn" id="ffile" type="button">הוסף קובץ גופן מהמחשב</button>
+          <input type="file" id="ffin" accept=".ttf,.otf,.woff,.woff2,.ttc" hidden="">
+        </div>
+        <label class="f" style="margin-top:8px">גופן מ-Google Fonts (נדרש חיבור לאינטרנט)<input id="gadd" dir="ltr" list="gfl" autocomplete="off" placeholder="Heebo / Frank Ruhl Libre / Assistant"></label>
+        <datalist id="gfl"></datalist>
+        <div class="frow"><button class="btn" id="gaddS" type="button">הוסף גופן מגוגל</button></div>
+        <p class="hint">קובץ גופן (TTF, OTF, WOFF, WOFF2, TTC) נשמר בתוך הפרויקט ועובד בתצוגה וב-PDF. גופן מגוגל נטען מהרשת ועובד גם ב-PDF. ב-Word יופיע הגופן רק אם הוא מותקן במחשב שפותח את הקובץ.</p>
+        <p class="hint">הרשימות כוללות את הגופנים שזוהו במחשב. אפשר להוסיף כל גופן מותקן לפי שמו. הכפתור השני מציג את כל הגופנים המותקנים (Chrome או Edge, אחרי אישור הרשאה).</p>
+      </details>
+      <div id="fmsg" role="status" aria-live="polite"></div>
+      <p class="hint">בייבוא מ-Word נשמר הגופן המקורי של הקובץ. בלחיצה הראשונה על רשימת גופנים הדפדפן (Chrome או Edge) יבקש הרשאה לקרוא את גופני המחשב, ואז כל הרשימות יציגו את כולם. בקובץ Word יופיע הגופן אם הוא מותקן גם במחשב שפותח אותו.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="grp">
+      <h3>ראש העמוד</h3>
+      <label class="f" style="margin-bottom:8px">סגנון ראש העמוד<select id="hs"><option value="rh">כותרת רצה עם מספר עמוד</option><option value="lg">לוגו (שתי שורות)</option><option value="nm">מספר עמוד בלבד</option><option value="no">ללא ראש עמוד</option></select></label>
+      <label class="f" style="margin-bottom:8px">קו מתחת לכותרת הרצה<select id="hrl"><option value="">קו דק (רגיל)</option><option value="none">ללא קו</option></select></label>
+      <div class="grid2">
+        <label class="f">שורה עליונה<input id="l1" dir="rtl" autocomplete="off"></label>
+        <label class="f">שורה תחתונה<input id="l2" dir="rtl" autocomplete="off"></label>
+      </div>
+      <div id="warn"></div>
+    </div>
+    <div class="grp">
+      <h3>מספור עמודים</h3>
+      <div class="grid2">
+        <label class="f">מספור עמודים<select id="nt"><option value="he">אותיות עבריות (א׳, ב׳, ג׳…)</option><option value="dig">מספרים (1, 2, 3…)</option><option value="words">במילים (אחד, שניים, שלושה…)</option><option value="rom">ספרות רומיות (i, ii, iii…)</option></select></label>
+        <label class="f">מתחילים ממספר או אות<input id="st" type="text" value="1" placeholder="1 או א" dir="rtl" autocomplete="off"><span id="stHint" class="hint" style="margin:2px 0 0"></span></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="cn"> כל כותרת 1 מתחילה בעמוד חדש</label>
+    </div>
+    <div class="grp">
+      <h3>תחילת פסקה (המילה הראשונה)</h3>
+      <label class="f">השורה הראשונה בפסקה<select id="fwm"><option value="1">נכנסת קצת (הזחה)</option><option value="0">רגילה, צמודה לשוליים</option></select></label>
+      <label class="chk"><input type="checkbox" id="fwb"> המילה הראשונה בכל פסקה מודגשת</label>
+      <label class="chk"><input type="checkbox" id="lcb"> השורה האחרונה בכל פסקה ממורכזת (סוף הפסקה באמצע)</label>
+      <label class="f">גודל החלל מתחת למילה<select id="fwd"><option value="">כבוי</option><option value="1">חלון בגודל רגיל (100%)</option><option value="1.2">חלון מעט מוגדל (120%)</option><option value="1.4">חלון גדול (140%)</option><option value="1.6">חלון גדול מאוד (160%)</option></select></label>
+      <p class="hint">זו ברירת המחדל לכל הספר. מתג ההזחה («נכנסת קצת» / «הזחת השורה הראשונה») והמספר בנקודות מסונכרנים: מתג ההפעלה גובר (כשהוא כבוי ההזחה היא 0 נק׳; כשהוא מופעל חל הגודל בנקודות, ברירת מחדל 14 נק׳). הזנת מספר גדול מ-0 מפעילה אוטומטית את ההזחה, והזנת 0 מכבה אותה. לפסקה אחת אפשר לשנות בכתיבה ← סרגל «פסקה»: הכפתור ¶⇥ לכניסה, «חלון מילה 1» לחלון, ו«הדגש מילה 1» להדגשת המילה הראשונה.</p>
+    </div>
+    <div class="grp" id="gpdf">
+      <h3>ייצוא PDF</h3>
+      <p class="hint">הכפתור PDF מייצא בגודל A4. אם גודל העמוד אחר, הוא יוחלף ל-A4 בלחיצה על הכפתור (אפשר לשנות בחזרה בגודל העמוד).</p>
+    </div>
+    <div class="grp">
+      <h3>טקסט ופריסה</h3>
+      <div class="grid2">
+        <label class="f">מספר טורים בעמוד<select id="v2cols"><option value="1">טור אחד</option><option value="2">שני טורים</option></select></label>
+        <label class="f">יישור הטקסט<select id="ta"><option value="justify">מיושר לשני הצדדים</option><option value="start">לימין</option><option value="center">למרכז</option><option value="end">לשמאל</option></select></label>
+        <label class="f">גודל הטקסט (נקודות)<input id="bs" type="number" min="7" max="18" step="0.25"></label>
+        <label class="f">רווח בין השורות עצמן (נקודות)<input id="bl" type="number" min="9" max="40" step="0.5"></label>
+        <label class="f">רווח מלמעלה לפסקה (נקודות)<input id="pmt" type="number" min="0" max="80" step="0.5" placeholder="0"></label>
+        <label class="f">רווח מלמטה לפסקה (נקודות)<input id="pmb" type="number" min="0" max="80" step="0.5" placeholder="5.7"></label>
+      </div>
+      <div class="v29-gal-spacing-box">
+        <div class="v29-gal-spacing-hd">
+          <b>הצרה והרחבה (לכל הספר)</b>
+          <button type="button" class="btn sm" id="galSpReset">אפס מרווחים</button>
+        </div>
+        <label class="v29-gal-rng-row">
+          <span>מרווח בין אותיות: <b id="galLsVal">0</b>em</span>
+          <input id="galLsRng" type="range" min="-0.05" max="0.05" step="0.005" value="0">
+        </label>
+        <label class="v29-gal-rng-row">
+          <span>מרווח בין מילים: <b id="galWsVal">0</b>em</span>
+          <input id="galWsRng" type="range" min="-0.05" max="0.05" step="0.005" value="0">
+        </label>
+      </div>
+      <p class="hint">בעימוד בשני טורים אפשר לסמן פסקאות מסוימות לטור אחד: מסמנים אותן בעורך ולוחצים «טור אחד» מעל התיבה. רצף פסקאות כאלה יעומד ברוחב טור מלא, בעמוד נפרד משאר הטקסט.</p>
+    </div>
+    <div class="grp">
+      <h3>שולי העמוד</h3>
+      <label class="f" style="margin:0 0 8px">סגנון שוליים מוכן<select id="mp"><option value="def">ברירת המחדל</option><option value="narrow">צרים – חסכוני</option><option value="mid">בינוניים</option><option value="wide">רחבים – ספר מהודר</option><option value="pocket">ספר כיס – קטנים מאוד</option><option value="daat">רחב למטה ובצד ימין (ספר עיון)</option><option value="head">רחב למעלה – לכותרות גדולות</option><option value="custom">מותאם אישית</option></select></label>
+      <div id="mpCustWrap" hidden="">
+        <div class="grid2">
+          <label class="f">למעלה (נקודות)<input id="mt" type="number" min="0" max="400" step="1"></label>
+          <label class="f">למטה (נקודות)<input id="mb" type="number" min="0" max="400" step="1"></label>
+          <label class="f">ימין (נקודות)<input id="mr" type="number" min="0" max="300" step="1"></label>
+          <label class="f">שמאל (נקודות)<input id="ml" type="number" min="0" max="300" step="1"></label>
+        </div>
+        <div class="hblk"><h4>ראש העמוד</h4>
+          <div class="grid2">
+            <label class="f">מרחק מקצה העמוד העליון (נקודות)<input id="hto" type="number" min="0" max="200" step="1"></label>
+            <label class="f">רווח מתחת לראש העמוד עד תחילת התוכן (נקודות)<input id="hgap" type="number" min="0" max="200" step="1"></label>
+          </div>
+          <p class="hint">הערכים מתייחסים לסגנון ראש העמוד שנבחר (כותרת רצה, לוגו או מספר עמוד). כשממלאים אחד מהם, השוליים העליונים נקבעים לפיהם והשדה «למעלה» לא נחשב. שדה ריק = ברירת המחדל.</p></div>
+        <div class="frow" style="margin-top:8px"><button class="btn" id="mreset" type="button">החזרה לשולי ברירת המחדל</button></div>
+        <p class="hint">שדה ריק = ברירת המחדל (מוצגת בתוך השדה). הגדלת שוליים מצמצמת את אזור הטקסט, והספר מתעמד מחדש אוטומטית. השוליים נכנסים גם לקובץ Word.</p>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>עיטורים</h3>
+      <label class="chk"><input type="checkbox" id="oc"> שער מעוטר (מסגרת, פינות ושתי תוויות)</label>
+      <label class="chk"><input type="checkbox" id="op"> עמוד פרטים מעוטר (פס צד, מפרידים והקדשה)</label>
+      <label class="chk"><input type="checkbox" id="ot"> כותרת וכותרת משנה במסגרת מעוטרת</label>
+      <label class="chk"><input type="checkbox" id="oe"> מפריד מעוטר בסוף כל נושא (לפני כל כותרת)</label>
+      <label class="f">המפריד יופיע לפני<select id="oel"><option value="">כותרת 1</option><option value="12">כותרת 1 וכותרת 2</option></select></label>
+      <div class="frow" style="margin-top:8px"><button class="btn" id="oall" type="button">הפעל את כל העיטורים</button><button class="btn" id="onone" type="button">בטל את כל העיטורים</button></div>
+      <p class="hint">העיטורים מופיעים בתצוגה וב-PDF. בקובץ Word נשמר הטקסט בלבד, והמפריד מופיע כסימן ❖. מפריד מעוטר אפשר להוסיף גם ידנית: «עוד ▾» ← «מפריד מעוטר», או בכפתור «עיטור» בסרגל הכתיבה.</p>
+    </div>
+    <div class="grp">
+      <h3>הזחה ומרווחי כותרות</h3>
+      <label class="chk" style="margin-top:0"><input type="checkbox" id="ind"> הזחת השורה הראשונה בכל פסקה (מסונכרן עם «השורה הראשונה בפסקה» וגובר כשכבוי)</label>
+      <label class="f" style="margin-top:6px">גודל ההזחה (נקודות — הזנת ערך גדול מ-0 מפעילה הזחה, 0 מכבה)<input id="indv" type="number" min="0" max="60" step="0.5"></label>
+      <div class="grid2" style="margin-top:8px">
+        <label class="f">כותרת 1 – רווח מעל<input id="tmt" type="number" min="0" max="100" step="1"></label>
+        <label class="f">כותרת 1 – רווח מתחת<input id="tmb" type="number" min="0" max="100" step="1"></label>
+        <label class="f">כותרת 2 – רווח מעל<input id="smt" type="number" min="0" max="100" step="1"></label>
+        <label class="f">כותרת 2 – רווח מתחת<input id="smb" type="number" min="0" max="100" step="1"></label>
+        <label class="f">כותרת 3 – רווח מעל<input id="cmt" type="number" min="0" max="200" step="1"></label>
+        <label class="f">כותרת 3 – רווח מתחת<input id="cmb" type="number" min="0" max="200" step="1"></label>
+      </div>
+      <p class="hint">אפשר לבטל את ההזחה לפסקה מסוימת עם הכפתור «¶⇥» בסרגל. רווחי הכותרות נכנסים גם לקובץ Word.</p>
+    </div>
+  </section>
+
+  <section class="sp" data-p="l" hidden="">
+    <div class="grp" id="gzm">
+      <h3>תצוגה על המסך</h3>
+      <label class="f">גודל התצוגה<select id="zm"><option value="page">התאמה לחלון: עמוד שלם</option><option value="w">התאמה לרוחב החלון</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></label>
+      <p class="hint">משפיע על התצוגה בלבד, לא על הספר וה-PDF.</p>
+    </div>
+    <div class="grp" id="gps">
+      <h3>גודל העמוד</h3>
+      <label class="f">גודל העמוד<select id="psz"><option value="a4">A4 (210×297 מ״מ)</option><option value="def">155.6×230.6 מ״מ (הגודל הקודם)</option><option value="a5">A5 (148×210 מ״מ)</option><option value="a6">A6 (105×148 מ״מ)</option><option value="b5">B5 (176×250 מ״מ) – ברירת מחדל</option><option value="b6">B6 (125×176 מ״מ)</option><option value="custom">מותאם אישית</option></select></label>
+      <div class="grid2" id="pscust" hidden="">
+        <label class="f">רוחב (מ״מ)<input id="pwmm" type="number" min="60" max="500" step="0.5"></label>
+        <label class="f">גובה (מ״מ)<input id="phmm" type="number" min="60" max="700" step="0.5"></label>
+      </div>
+      <p class="hint">הגודל חל על כל עמודי הספר, על ה-PDF ועל קובץ Word. בבחירת A4, קובץ ה-PDF יוצא בדיוק בגודל הנייר וללא רווח מסביב. עמודי השער, הפרטים וההקדשה מותאמים לגודל החדש במרכז העמוד.</p>
+    </div>
+  </section>
+  <section class="sp" data-p="r" hidden="">
+    <div class="grp" id="gfa">
+      <h3>מראה הערות השוליים</h3>
+      <div class="grid2">
+        <label class="f">גודל הגופן (נקודות)<input id="fnsz" type="number" min="5" max="16" step="0.5" placeholder="7.5"></label>
+        <label class="f">גובה מקסימלי (נקודות)<input id="fnmh" type="number" min="20" max="400" step="1" placeholder="72"></label>
+      </div>
+      <label class="f">צורת ההערות<select id="fnr"><option value="">כל הערה בשורה חדשה</option><option value="1">ברצף, הערה אחרי הערה באותה פסקה</option></select></label>
+      <label class="f">סימון הערות מסוג ב׳ (מערכת שנייה)<select id="fnbm"><option value="">אותיות (א, ב, ג)</option><option value="num">מספרים</option></select></label>
+      <label class="f">סדר שתי המערכות בתחתית העמוד<select id="fnord"><option value="">סגנון 1 למעלה, סגנון 2 למטה</option><option value="ba">סגנון 2 למעלה, סגנון 1 למטה</option></select></label>
+      <p class="hint">מערכת שנייה של הערות (למשל שינויי נוסחאות לצד ביאורים): מוסיפים מ«הוספה וניהול הערות שוליים». ההערות מסוג ב׳ מסומנות באותיות ומופיעות במדור נפרד בתחתית העמוד. בקובץ Word מערכת א' תופיע כהערות שוליים ומערכת ב' כהערות סיום.</p>
+    </div>
+    <div class="grp" id="gtoc">
+      <h3>תוכן עניינים</h3>
+      <label class="f">כותרת התוכן<input id="toct" dir="rtl" placeholder="תוכן עניינים"></label>
+      <div class="hblk"><h4>אילו סגנונות ייכנסו לתוכן</h4><div class="frow"><label class="chk"><input type="checkbox" id="tk1"> כותרת 1</label><label class="chk"><input type="checkbox" id="tk2"> כותרת 2</label><label class="chk"><input type="checkbox" id="tk3"> כותרת 3</label></div></div>
+      <label class="f">צורת התוכן<select id="tocf"><option value="">כל פריט בשורה נפרדת, עם נקודות עד מספר העמוד</option><option value="flow">ברצף, בפסקה אחת, עם סימן הפרדה בין הפריטים</option><option value="chap">פרקים עם נקודות עד מספר העמוד, ותתי-הנושאים ברצף מתחתיהם</option></select></label>
+      <label class="f">סימן ההפרדה (בצורה ברצף)<select id="tocs"><option value="❖">❖ עיטור</option><option value="•">• נקודה</option><option value="◆">◆ מעוין</option><option value="◇">◇ מעוין ריק</option><option value="✦">✦ כוכב</option><option value="|">| קו</option></select></label>
+      <label class="f">מספר שורות בעמוד<input id="tocn" type="number" min="5" max="60" step="1" placeholder="18"></label>
+      <div class="hblk"><h4>גבולות תוכן העניינים (בנקודות)</h4>
+        <div class="frow">
+          <label class="f">שול עליון<input id="tocMt" type="number" min="0" max="400" step="1" placeholder="95"></label>
+          <label class="f">שול תחתון<input id="tocMb" type="number" min="0" max="400" step="1" placeholder="70"></label>
+        </div>
+        <div class="frow">
+          <label class="f">שול ימין<input id="tocMr" type="number" min="0" max="300" step="1" placeholder="77"></label>
+          <label class="f">שול שמאל<input id="tocMl" type="number" min="0" max="300" step="1" placeholder="76"></label>
+        </div>
+        <p class="hint">אפשר להשאיר ריק כדי להשתמש בגבולות הרגילים. ערך גדול יותר מצמצם את שטח תוכן העניינים.</p>
+      </div>
+      <p class="hint">התוכן נבנה אוטומטית מהכותרות שבספר, ומספרי העמודים מתעדכנים לבד.</p>
+    </div>
+  </section>
+  <section class="sp" data-p="x" hidden="">
+    <div class="grp">
+      <h3>כלי עימוד מתקדמים</h3>
+      <div class="v2-card">
+        <h4>כותרת ימין / שמאל</h4>
+        <div class="grid2"><label class="f">כותרת ימין<input id="v2hr" dir="rtl"></label><label class="f">כותרת שמאל<input id="v2hl" dir="rtl"></label></div>
+      </div>
+      <div class="v2-card">
+        <h4>תוכן עניינים</h4>
+        <label class="chk"><input type="checkbox" id="v2toc"> הוסף תוכן עניינים אוטומטי בתחילת הספר</label>
+      </div>
+      <div class="v2-card">
+        <h4>הערות שוליים</h4>
+        <button class="btn" id="v2fn2">הוסף הערת שוליים במקום הסמן</button>
+         <button class="btn" id="v2fnb" style="margin-top:6px">הוסף הערה מסוג ב׳ (אותיות, מערכת שנייה)</button>
+        <div id="fnlist" style="margin-top:8px"></div><div id="fnlistb" style="margin-top:8px"></div>
+      </div>
+      <div class="v2-card">
+        <h4>סוגריים</h4>
+        <label class="f">בייבוא מ-Word ובהדבקה<select id="ibr"><option value="auto">תיקון אוטומטי של סוגריים הפוכים</option><option value="none">ללא תיקון</option><option value="all">הפוך את כל הסוגריים</option></select></label>
+        <div class="v2-tools"><button class="btn" id="brAuto" type="button">תקן סוגריים בכל הספר</button><button class="btn" id="brAll" type="button">הפוך כל הסוגריים בספר</button></div>
+      </div>
+      <div class="v2-card">
+        <h4>סקירת עמודים</h4>
+        <label class="chk"><input type="checkbox" id="v2multi"> הצג כמה עמודים במקביל בתצוגת העמודים</label>
+      </div>
+    </div>
+  </section>
+  <section class="sp" data-p="v" hidden="">
+    <div class="grp">
+      <h3>שער ועמוד פרטים</h3>
+      <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="cv"> הוסף שער בתחילת הספר</label>
+      <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="pg"> הוסף עמוד פרטים אחרי השער</label>
+      <label class="f" style="margin:0 0 8px">סגנון השער<select id="cst"><option value="pill">סגלגל על רקע דוגמת עיגולים</option><option value="orn">שער מעוטר מלא (cvph) – תפילה וליקוטים</option><option value="strips">שער פסים (cvx-strips)</option><option value="frame">שער מסגרת מעודן (cvx-frame)</option><option value="panel">שער פאנל תורני (cvx-panel) – חידושים ועיון</option><option value="tex">שער טקסטורה (cvx-tex) – תפילה וליקוטים</option><option value="classic">שער קלאסי (cvx-classic) – הלכה ופסק</option><option value="notch">שער קטום / מעוגל (cvx-notch) – חידושים ועיון</option><option value="royal_arch">קשת מלכותית</option><option value="pillars">עמודי היכל וכתר</option><option value="gate">שער היכל</option><option value="damask">עיטור דמשק</option><option value="baroque">תחרה וערבסקה</option></select></label>
+      <div class="frow" style="margin:-2px 0 8px"><button class="btn" type="button" data-gal="gal-cover">בחירה מהגלריה (עם דוגמאות)</button></div>
+        <label class="f" style="margin:0 0 8px">גופן השער<select id="cvfont"></select></label>
+      <label class="f" style="margin:0 0 8px">גודל האליפסה הלבנה בשער (בסגנון «סגלגל»)<select id="pk"><option value="">גדולה (ברירת מחדל)</option><option value="1">הגודל הקודם (100%)</option><option value="1.1">110%</option><option value="1.3">גדולה מאוד (130%)</option><option value="1.38">מקסימלית (138%)</option><option value="0.9">קטנה (90%)</option></select></label>
+      <input id="cvdy" type="hidden">
+      <div class="v29-cvdy-row" id="cvdyTopWrap">
+        <label class="f" style="margin:0;flex:1">מרווח הכותרת הראשית מראש העמוד (בשורות; חיובי מוריד למטה, שלילי מעלה)<input id="cvdyTop" type="number" min="-10" max="20" step="0.5" placeholder="לפי העיצוב של השער" inputmode="decimal"></label>
+        <button class="btn" type="button" id="cvdyTopRst" title="החזרה לברירת המחדל של עיצוב השער">↺ ברירת מחדל של השער</button>
+      </div>
+      <div class="v29-cvdy-row" id="cvdyBotWrap">
+        <label class="f" style="margin:0;flex:1">מרווח הכותרת התחתונה (מחבר, מהדורה) מתחתית העמוד (בשורות; חיובי מוריד למטה, שלילי מעלה)<input id="cvdyBot" type="number" min="-10" max="20" step="0.5" placeholder="לפי העיצוב של השער" inputmode="decimal"></label>
+        <button class="btn" type="button" id="cvdyBotRst" title="החזרה לברירת המחדל של עיצוב השער">↺ ברירת מחדל של השער</button>
+      </div>
+      <label class="f" style="margin:0 0 8px">אליפסת השער (בסגנון «סגלגל» בלבד)<select id="cvs"><option value="white">לבנה (מוחקת את התבנית באמצע)</option><option value="ring">שקופה – התבנית ממשיכה גם באמצע</option></select></label>
+      <label class="f" style="margin:0 0 8px">סגנון עמוד הפרטים<select id="pst"><option value="plain">פס צד ופרטים</option><option value="orn">עמוד פרטים מעוטר (crph) – חידושי תורה ועיון</option><option value="frame">עמוד פרטים ממוסגר (crx-frame) – הלכה ופסק</option><option value="simple">עמוד פרטים נקי (crx-simple)</option><option value="notch">עמוד פרטים מעוגל (crx-notch) – תפילה וליקוטים</option><option value="framed">ממוסגר עם מעוין</option><option value="sidestrip">פס צדדי</option></select></label>
+      <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="wi"> בשמירה ל-Word: שער, עמוד פרטים, הקדשה ושערי חלק כתמונה זהה לתצוגה</label>
+      <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="dd"> הוסף עמוד הקדשה (אחרי עמוד הפרטים)</label>
+      <label class="f" style="margin:0 0 8px">סגנון עמוד ההקדשה<select id="dds"><option value="lamp">כרטיס על רקע שיש, עם מנורה</option><option value="frame">מסגרת עם פינות מעוטרות</option><option value="simple">נקי עם מסגרת דקה</option><option value="fil">מסגרת מקושטת עם מנורה</option><option value="boxes">שני לוחות הנצחה במסגרת (בלוק לכל לוח)</option><option value="memorial">זיכרון עם נר</option></select></label>
+      <p class="hint">בסגנון «שני לוחות» כל בלוק טקסט (מופרד בשורה ריקה) נכנס ללוח נפרד. הכותרת מופיעה בראש העמוד כפסוק.</p>
+      <label class="f" style="margin:0 0 8px">סגנון שער חלק (הסגנון «שער חלק» בכתיבה)<select id="dvs"><option value="pill">סגלגל על רקע דוגמת עיגולים</option><option value="band">כותרת גדולה בין שני עיטורים</option><option value="frame">מסגרת דקה</option><option value="line">כותרת עם קו תחתון</option><option value="box2">מסגרת כפולה עם תיבה</option></select></label>
+    </div>
+    <div class="grp">
+      <h3>טקסט השער</h3>
+      <div class="grid2"><label class="f">כותרת – שורה 1<input id="c1" dir="rtl" autocomplete="off"></label><label class="f">כותרת – שורה 2<input id="c2" dir="rtl" autocomplete="off"></label></div>
+      <label class="f" style="margin-top:8px">כותרת משנה (כל שורה בנפרד)<textarea id="cs" rows="3" dir="rtl"></textarea></label>
+      <div class="grid2" style="margin-top:8px"><label class="f">שורות מחבר (* להדגשה)<textarea id="ca" rows="2" dir="rtl"></textarea></label><label class="f">שורת מהדורה<input id="ce" dir="rtl" autocomplete="off"></label></div>
+      <p class="hint">בשער המעוטר: שתי הכותרות באליפסה, שורות כותרת המשנה מתחלקות בין שתי התוויות, והמחבר והמהדורה מופיעים למטה (עם הלוגו, אם בחרתם ראש עמוד «לוגו»).</p>
+    </div>
+    <div class="grp">
+      <h3>עמוד פרטים</h3>
+      <label class="f">טקסט (שורה ריקה = קו מפריד; * או "שם:" = הדגשה)<textarea id="cr" rows="6" dir="rtl"></textarea></label>
+      <label class="f" style="margin-top:8px">כותרת עמוד ההקדשה (למשל: לזכר עולם יהיה צדיק)<input id="dt" dir="rtl" autocomplete="off"></label>
+      <label class="f" style="margin-top:8px">הקדשה / לזכות (בעמוד ההקדשה, או במסגרת בעמוד פרטים מעוטר; שורה ריקה = פסקה חדשה)<textarea id="cz" rows="4" dir="rtl"></textarea></label>
+    </div>
+  </section>
+
+  <section class="sp" id="hkpanel" data-p="h" hidden=""></section>
+  <section class="sp" data-p="a" hidden="">
+<div class="ai-root">
+ <div class="ai-note"><b>שימו לב:</b> עוזר ה-AI אינו פעיל כרגע בתוך אוצריא, כי אוצריא חוסמת גישה לאינטרנט מתוספים. בחדרי מחשבים הוא חסום בדרך כלל בגלל סינון האינטרנט.</div>
+ <div class="ai-top">
+  <div class="ai-tabs" role="tablist">
+   <button class="ai-tab on" type="button" role="tab" data-aitab="e"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"></path></svg>עיצוב ועריכה</button>
+   <button class="ai-tab" type="button" role="tab" data-aitab="t"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg>תמלול הקלטה</button>
+   <button class="ai-tab" type="button" role="tab" data-aitab="o"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>פענוח כתב יד (OCR)</button>
+  </div>
+  <button class="ai-gear" id="aikeys" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>מפתחות API</button>
+ </div>
+ <div class="ai-body">
+  <div class="ai-pane on" data-aipane="e">
+   <div class="ai-in">
+    <div class="ai-head"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"></path></svg><b>עיצוב ועריכה</b><span class="ai-q" tabindex="0" aria-label="הסבר">?<span class="ai-tip">מבקשים מ-Gemini לשנות את עיצוב הספר או לערוך את הטקסט. הדגמים נוסים לפי הסדר, מהחדש והחזק ועד הקל והישן, והתהליך נעצר בראשון שמצליח. סימון "שלח גם את תוכן הספר" שולח את הטקסט לגוגל.</span></span></div>
+    <textarea id="greq" dir="rtl" placeholder="מה לשנות? לדוגמה: הגדל את השוליים בצד ימין, או: איפה משנים את גודל הטקסט?"></textarea>
+    <label class="ai-chk"><input type="checkbox" id="gcont"> שלח גם את תוכן הספר (לשינויי טקסט וסגנונות פסקאות)</label>
+    <div class="ai-act"><button class="aib pri" id="gsend" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>שלח ל-Gemini</button></div>
+   </div>
+   <div class="ai-out"><div class="ai-lbl">יומן ותוצאה</div><div id="glog" class="ai-log"></div>
+    <div class="ai-bar"><button class="aib out" id="gundo" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>בטל שינוי אחרון</button><button class="aib out" id="gcss" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>אפס עיצוב מותאם</button></div></div>
+  </div>
+  <div class="ai-pane" data-aipane="t">
+   <div class="ai-in">
+    <div class="ai-head"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg><b>תמלול הקלטה</b><span class="ai-q" tabindex="0" aria-label="הסבר">?<span class="ai-tip">מקליטים כאן או בוחרים קובץ שמע או וידאו. הטקסט מתומלל כמעט בלי שינוי בנוסח, עם פיסוק וחלוקה לפסקאות. הקובץ נשלח לגוגל. הקלטות ארוכות מחולקות אוטומטית לחלקים.</span></span></div>
+    <div class="ai-row"><button class="aib rec" id="trec" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"></circle></svg>הקלטה</button><button class="aib rec on" id="tstop" type="button" disabled=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"></rect></svg>עצירה</button><button class="aib out" id="tfilebtn" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>בחירת קובץ</button><input type="file" id="tfile" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.mp4,.webm,.amr" hidden=""></div>
+    <div id="tinfo" class="ai-info">לא נבחרה הקלטה</div>
+    <input id="tnote" dir="rtl" placeholder="הערה למתמלל (לא חובה): שיעור בהלכות שבת, שמות…" autocomplete="off">
+    <div class="ai-st" id="tlog"></div>
+    <div class="ai-act"><button class="aib pri" id="ttrans" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-9 4 18 3-9h7"></path></svg>תמלל</button><button class="aib out" id="tcancel" type="button" disabled=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>ביטול</button></div>
+   </div>
+   <div class="ai-out"><div class="ai-lbl">התמלול (אפשר לערוך לפני ההוספה)</div><textarea id="tout" dir="rtl" placeholder="התמלול יופיע כאן"></textarea><div class="ai-bar"><button class="aib ok" id="tins" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6"></path></svg>הוסף לספר</button><button class="aib out" id="tend" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6"></path></svg>בסוף הספר</button><button class="aib out" id="tcopy" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>העתק</button><button class="aib out" id="tclear" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>נקה</button></div></div>
+  </div>
+  <div class="ai-pane" data-aipane="o">
+   <div class="ai-in">
+    <div class="ai-head"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg><b>פענוח כתב יד (OCR)</b><span class="ai-q" tabindex="0" aria-label="הסבר">?<span class="ai-tip">מצרפים תמונה אחת או כמה (או קובץ PDF), והטקסט שכתוב בהן מפוענח. כל תמונה מעובדת בנפרד וההערות חלות על כל אחת מהן, למשל: למחוק את השורה העליונה בכל תמונה. הקבצים נשלחים לגוגל.</span></span></div>
+    <div class="ai-row"><button class="aib out" id="opick" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>צירוף תמונות</button><button class="aib out" id="oclear" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>נקה תמונות</button><input type="file" id="ofile" accept="image/*,application/pdf" multiple="" hidden=""></div>
+    <div id="oinfo" class="ai-info">לא צורפו תמונות</div>
+    <textarea id="onote" dir="rtl" placeholder="הערות לפענוח (לא חובה). לדוגמה: למחוק את השורה העליונה מהתמונה בכל הקטעים" style="min-height:70px"></textarea>
+    <label class="ai-chk"><input type="checkbox" id="ohand"> הכתב הוא כתב יד</label>
+    <div class="ai-st" id="olog"></div>
+    <div class="ai-act"><button class="aib pri" id="ogo" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>פענח</button><button class="aib out" id="ocancel" type="button" disabled=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>ביטול</button></div>
+   </div>
+   <div class="ai-out"><div class="ai-lbl">הטקסט המפוענח (אפשר לערוך לפני ההוספה)</div><textarea id="oout" dir="rtl" placeholder="הטקסט יופיע כאן"></textarea><div class="ai-bar"><button class="aib ok" id="oins" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6"></path></svg>הוסף לספר</button><button class="aib out" id="oend" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6"></path></svg>בסוף הספר</button><button class="aib out" id="ocopy" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>העתק</button><button class="aib out" id="oxclear" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>נקה</button></div></div>
+  </div>
+  </div>
+ <div class="ai-modal" id="aimodal" hidden=""><div class="ai-card" role="dialog" aria-label="מפתחות API">
+  <div class="ai-mh"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>מפתחות API של Gemini</b><span class="ai-q" tabindex="0" aria-label="הסבר">?<span class="ai-tip">המפתחות משמשים גם לעריכה, גם לתמלול וגם לפענוח. אם מפתח נכשל (מכסה, חסימה או שגיאה), עוברים אוטומטית למפתח הבא. המפתחות נשמרים רק בדפדפן הזה ולא בקובץ הפרויקט.</span></span><button class="ai-x" id="aimclose" type="button" aria-label="סגירה"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+  <div class="ai-krow"><svg class="ic k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><input id="gkey" type="password" dir="ltr" autocomplete="off" placeholder="מפתח ראשי AIza…"><button class="ai-eye" type="button" data-eye="gkey" aria-label="הצג או הסתר"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+  <div class="ai-krow extra" hidden=""><svg class="ic k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><input id="gkey2" type="password" dir="ltr" autocomplete="off" placeholder="מפתח גיבוי 2"><button class="ai-eye" type="button" data-eye="gkey2" aria-label="הצג או הסתר"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+  <div class="ai-krow extra" hidden=""><svg class="ic k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><input id="gkey3" type="password" dir="ltr" autocomplete="off" placeholder="מפתח גיבוי 3"><button class="ai-eye" type="button" data-eye="gkey3" aria-label="הצג או הסתר"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+  <div class="ai-krow extra" hidden=""><svg class="ic k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><input id="gkey4" type="password" dir="ltr" autocomplete="off" placeholder="מפתח גיבוי 4"><button class="ai-eye" type="button" data-eye="gkey4" aria-label="הצג או הסתר"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+  <div class="ai-krow extra" hidden=""><svg class="ic k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><input id="gkey5" type="password" dir="ltr" autocomplete="off" placeholder="מפתח גיבוי 5"><button class="ai-eye" type="button" data-eye="gkey5" aria-label="הצג או הסתר"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+  <button class="ai-link" id="akadd" type="button">+ הוסף מפתח גיבוי (עד 5)</button>
+  <details class="ai-key-guide" open="">
+   <summary>איך מוציאים מפתח Gemini (בחינם)</summary>
+   <div class="ai-guide ai-key-guide-bd">
+    <p>כדי להשתמש בעוזר ה-AI צריך מפתח API אישי מגוגל. הוא ניתן בחינם, בתוך מגבלות שימוש יומיות.</p>
+    <ol>
+     <li>נכנסים לאתר <b>Google AI Studio</b> בקישור: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" dir="ltr">https://aistudio.google.com/apikey</a></li>
+     <li>מתחברים עם חשבון Google (חשבון Gmail רגיל מספיק) ומאשרים את תנאי השימוש אם מתבקשים.</li>
+     <li>לוחצים על <b>Create API key</b> (יצירת מפתח API).</li>
+     <li>בוחרים פרויקט קיים, או לוחצים על יצירת מפתח בפרויקט חדש.</li>
+     <li>מופיע מפתח שמתחיל באותיות <b dir="ltr">AIza</b>. לוחצים על ההעתקה שלידו.</li>
+     <li>מדביקים את המפתח בשדה למעלה — הוא נשמר אוטומטית בדפדפן הזה.</li>
+    </ol>
+    <div class="ai-tipbox"><b>טיפים:</b> אפשר להוסיף עד 5 מפתחות, ועוזר ה-AI יעבור אוטומטית למפתח הבא כשאחד מגיע למגבלת השימוש. כדי שהמפתחות יהיו בלתי תלויים, כדאי ליצור כל מפתח בפרויקט נפרד או בחשבון נפרד. אל תשתפו את המפתח עם אחרים: מי שמחזיק בו משתמש במכסה שלכם. המפתח נשמר רק בדפדפן הזה ולא בקובץ הספר.</div>
+    <div class="ai-act"><a class="aib pri" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">פתיחת האתר להוצאת מפתח</a><button class="aib out" id="akcopy" type="button">העתקת הקישור</button></div>
+    <div class="ai-st" id="aklog"></div>
+   </div>
+  </details>
+ </div></div>
+</div>
+</section>
+</div>
+<div id="viewCol"><div id="pagesWrap"><div id="pages"></div></div></div>
+</main>
+<div id="meas" class="pgctx"></div>
+<div id="gal" hidden="" role="dialog" aria-label="גלריית עיצובים">
+  <div class="gh"><h2>גלריית עיצובים</h2><div class="gn" id="galnav"></div><button class="btn" id="galback" type="button" title="חזרה בלי לשמור את השינויים שנעשו בגלריה (Esc)">↩ חזרה בלי לשמור</button><button class="btn pri" id="galclose" type="button">✔ שמירה וחזרה לעריכה</button></div>
+  <div id="galfl"><button class="btn" id="galx" type="button" title="חזרה בלי לשמור (Esc)">↩ חזרה</button><button class="btn pri" id="galsv" type="button">✔ שמירה</button></div>
+  <div id="galmain"><div id="galtabs"></div><div id="galpanes"></div></div>
+  <div class="gw" id="galbody" style="position:absolute;left:-9999px;top:0;width:1100px;visibility:hidden" aria-hidden="true"></div>
+</div>
+
+<div id="pggd" class="ovl" hidden="" role="dialog" aria-label="הדרכה">
+  <div class="ovh"><h2>הדרכה</h2><button class="btn pri" type="button" data-ovclose="">✕ חזרה לעריכה</button></div>
+  <div class="ovb guide">
+    <nav class="gnav">
+      <a href="#g-start">איך עובדים (4 שלבים)</a>
+      <a href="#g-top">השורה העליונה</a>
+      <a href="#g-styles">סרגל הכתיבה, חלון וזיהוי כותרות</a>
+      <a href="#g-gal">גלריה, מסגרות, הקדשות והערות שוליים</a>
+      <a href="#g-ai">עוזר AI (ענן ומקומי)</a>
+      <a href="#g-types">גופנים והורדה ישירה למחשב</a>
+      <a href="#g-lic">רישיונות של גופנים מוטמעים</a>
+      <a href="#g-size">גודל הדף, Word ו-PDF</a>
+    </nav>
+
+    <h3 id="g-start">איך עובדים עם התוכנה (ב-4 שלבים פשוטים):</h3>
+    <ol>
+      <li><b>הכנסת הטקסט:</b> מקלידים או מדביקים ישירות על העמוד, או לוחצים למעלה על <b>«ייבוא וייצוא»</b> ← <b>«ייבוא מ-Word»</b> (שומר אוטומטית הדגשות, רשימות ממוספרות והערות שוליים).</li>
+      <li><b>סימון כותרות אוטומטי או ידני:</b> לוחצים באפשרויות נוספות על <b>«זיהוי כותרות»</b> כדי שהתוכנה תסרוק את הספר ותזהה אוטומטית כותרת 1, 2 ו-3 עם חלון אישור — או בוחרים ידנית באריחי הסגנונות.</li>
+      <li><b>עיצוב בגלריה או בעזרת AI:</b> פותחים למעלה את <b>«גלריית עיצובים»</b> לבחירת שערים, הקדשות והנצחה, כותרות (כולל רווח מעל ומתחת לכותרת 1, 2 ו-3), ייבוא מסגרות/כותרת עליונה/פס הערות מהמחשב, גופנים עם הורדה ישירה והערות שוליים ב-1–4 טורים — או נכנסים ל-<b>«עוזר AI»</b>.</li>
+      <li><b>שמירה, ייצוא ופרסום:</b> ב-<b>«ייבוא וייצוא»</b> שומרים קובץ פרויקט, מייצאים ל-<b>PDF</b> מדויק ללא דפים ריקים או ל-<b>Word</b>, ובכפתור <b>«איך לפרסם את הספר»</b> מקבלים הכוונה מעשית להוצאה לאור והפצה.</li>
+    </ol>
+
+    <h3 id="g-top">מה נמצא בשורה העליונה:</h3>
+    <div class="gtable">
+      <div><b>ייבוא וייצוא:</b><span>ייבוא קובץ Word (או איחוד כמה קבצים לספר אחד), פתיחת ושמירת פרויקט, ייצוא ל-PDF ול-Word, התחלת ספר חדש וכן כפתור <b>«אפס הכול (כמו הפעלה ראשונה)»</b> המנקה לחלוטין את כל היסטוריית האחסון המקומית במחשב.</span></div>
+      <div><b>גלריית עיצובים:</b><span>מרכזת את כל אפשרויות העיצוב בלשוניות ברורות לפי סדר הספר: שערים, הסכמות, הקדשות והנצחה, הקדמה, תוכן עניינים, כותרת עליונה, כותרות 1–3, פסקה וכתב רש״י, צורת הדף, הערות שוליים וגופנים (עם למעלה מ-30 גופנים תורניים והורדה ישירה).</span></div>
+      <div><b>עוזר AI:</b><span>עיצוב ועימוד הספר, עריכת לשון והגהה, פענוח תמונות וכתב יד (OCR) ותמלול הקלטות — עם מעבר מהיר למעלה בין <b>Gemini (ענן)</b> לבין <b>AI מקומי (Ollama)</b>.</span></div>
+      <div><b>הדרכה:</b><span>המדריך הנוכחי עם הסבר על כל הכלים והמלצות עימוד לספרי קודש.</span></div>
+      <div><b>איך לפרסם את הספר:</b><span>מדריך מסודר עם פלטפורמות וטיפים לפרסום, הדפסה והפצה של ספרים תורניים.</span></div>
+      <div><b>דווח למפתח:</b><span>חלון דיווח שעובד גם במצב <b>אופליין ללא אינטרנט</b> — שומר אוטומטית טיוטות ורשימת דיווחים במחשב עם העתקה בלחיצה אחת וקישור ישיר לעמוד התוסף באוצריא.</span></div>
+      <div><b>חיפוש אפשרות:</b><span>שורת חיפוש מהירה בצד שמאל לאיתור מיידי של כל הגדרה (גופנים, שוליים, מסגרות, הערות ועוד).</span></div>
+    </div>
+
+    <h3 id="g-styles">סרגל הכתיבה, «חלון» וזיהוי כותרות אוטומטי:</h3>
+    <div class="gtable">
+      <div><b>אריחי הסגנונות (כותרת 1, 2, 3, טקסט רגיל, ציטוט):</b><span>כותרת 1 לסימן או פרק ראשי (נכנסת אוטומטית לתוכן העניינים ולכותרת העליונה), כותרת 2 לתת-נושא, כותרת 3 לסעיף או אות, טקסט רגיל לגוף הספר וציטוט להזחת לשון המקור.</span></div>
+      <div><b>«חלון» מתחת למילה הראשונה (כפתור Aא הימני / גלריה ← פסקה):</b><span>מגדיר «חלון» תורני אמיתי — המילה הראשונה בפסקה מודגשת והשורה השנייה מתחילה אחריה (מתחת לחלון). לחיצה על Aא מפעילה לפסקה הנבחרת, ובמראה הספר / גלריה ← פסקה ניתן להגדיר זאת כברירת מחדל לכל הספר.</span></div>
+      <div><b>זיהוי כותרות:</b><span>נמצא ב«אפשרויות נוספות ▾» — סורק את כל הספר (או רק את הפסקאות שסימנתם) ומזהה אוטומטית כותרת 1, 2 ו-3 עם חלון אישור וביטול מלא ב-Ctrl+Z.</span></div>
+      <div><b>שער חלק / בטל שערים:</b><span>«שער חלק» מוסיף עמוד שער ביניים בסמן (למחיקה לוחצים על <b>«✕ מחק שער חלק»</b> בראש העמוד שלו); «בטל שערים» מכבה ומדליק בלחיצה אחת את כל עמודי הפתיחה.</span></div>
+      <div><b>מיון גופנים (★ מומלצים / A–Z) ופסקה ברוחב מלא:</b><span>ליד בורר הגופנים ניתן לעבור בין סדר גופנים מומלצים למיון א״ב. בספר דו-טורי, כפתור «פסקה ברוחב מלא» מציג כותרת או מקור על פני כל רוחב העמוד.</span></div>
+    </div>
+
+    <h3 id="g-gal">גלריית העיצובים — מסגרות, הקדשות, כותרות והערות שוליים:</h3>
+    <div class="gtable">
+      <div><b>הקדשות והנצחה (גלריה ← הקדשות והנצחה — אחרי ההסכמות):</b><span>עיצובים ייעודיים לעמודי «לעילוי נשמת», לרפואה ולהצלחה (נר נשמה, מסגרת מעוטרת, שני לוחות ועוד) המופיעים אחרי עמודי ההסכמות, עם כפתורי טעינה מהירה לנוסחים מוכנים.</span></div>
+      <div><b>ייבוא מסגרות, כותרת עליונה ופס הערות מהמחשב:</b><span>ניתן לייבא קובץ תמונה (PNG שקוף / SVG / JPG) כמסגרת לעמוד (גלריה ← צורת הדף), כעיטור/רקע לכותרת העליונה (גלריה ← כותרת עליונה) וכפס מעוטר מעל הערות השוליים (גלריה ← הערות שוליים).</span></div>
+      <div><b>רווחים לכותרת 1, 2 ו-3 (גלריה ← כותרות 1, 2, 3):</b><span>שליטה מלאה ברווח מעל ומתחת לכל שלוש רמות הכותרות, כולל כותרת 2.</span></div>
+      <div><b>הערות שוליים מתקדמות (גלריה ← הערות שוליים):</b><span>בחירה בין <b>1, 2, 3 או 4 טורים</b>, יישור ואיזון טורים בהערות, <b>כניסה תלויה כנהוג בספרי קודש</b>, בחירת אות ציון (מספרים/אותיות, סוגריים, חצי סוגר, נקודה, כוכביות), שתי מערכות עצמאיות ומספור מחדש בלחיצה אחת.</span></div>
+    </div>
+
+    <h3 id="g-ai">עוזר AI — Gemini (ענן) ו-AI מקומי (Ollama):</h3>
+    <div class="gtable">
+      <div><b>בחירת מנוע בראש החלון:</b><span>ניתן לעבור בלחיצה אחת בין <b>«Gemini (ענן)»</b> לבין <b>«AI מקומי (Ollama)»</b> לעבודה מקומית ללא שליחת הטקסט לענן.</span></div>
+      <div><b>עיצוב ועימוד חופשי ועריכת לשון:</b><span>אפשר לבקש שינויי עיצוב בשפה חופשית, להגיה, לפסק ולבטל כל שינוי בלחיצה על «בטל שינוי אחרון».</span></div>
+    </div>
+
+    <h3 id="g-types">גופנים תורניים והורדה ישירה למחשב:</h3>
+    <div class="gtable">
+      <div><b>גופנים תורניים מומלצים בקטלוג:</b><span>פרנק-ריהל (Frank Ruhl Libre), הדסה (Noto Serif Hebrew), דוד (David Libre), כתב רש״י (Noto Rashi Hebrew), <b>קארדו (Cardo)</b>, <b>סואץ (Suez One)</b>, <b>בלפייר (Bellefair)</b>, <b>קרנטינה (Karantina)</b> ו-<b>אלף (Alef)</b>.</span></div>
+      <div><b>הורדה ישירה למחשב וקובץ ZIP מאוחד:</b><span>בלשונית <b>גלריה ← גופנים</b> ניתן להוריד כל גופן חסר ישירות כקובץ <code>.ttf</code> או ללחוץ על <b>«📦 הורד את כל הגופנים החסרים בקובץ ZIP אחד»</b> כדי להתקין אותם ב-Windows ולעבוד איתם גם ב-Word ובמצב אופליין.</span></div>
+    </div>
+
+    <h3 id="g-lic">רישיונות של גופנים מוטמעים:</h3>
+    <div class="gtable">
+      <div><b>גופנים חופשיים בקוד פתוח (SIL Open Font License 1.1 / Apache 2.0):</b><span>Frank Ruhl Libre, David Libre, Noto Serif Hebrew, Noto Rashi Hebrew, Cardo, Suez One, Bellefair, Karantina, Alef, Bona Nova, Tinos וגופני פרויקט קולמוס מופצים תחת רישיונות חופשיים (OFL / GPL+FE / Apache 2.0) המאפשרים שימוש חופשי גם להדפסה ולפרסום מסחרי של ספרים.</span></div>
+    </div>
+
+    <h3 id="g-size">גודל הדף, הכנת קובץ Word ושמירה ל-PDF:</h3>
+    <div class="gtable">
+      <div><b>גדלי דף נפוצים:</b><span><b>B5 (176×250 מ״מ — ברירת המחדל):</b> הגודל הקלאסי לספרי קודש בבתי דפוס. <b>A4 (210×297 מ״מ):</b> להדפסה ביתית וקונטרסי עיון דו-טוריים (כולל תבנית 5 עם שוליים שווים מימין ומשמאל). <b>A5 (148×210 מ״מ):</b> לחוברות וקונטרסים.</span></div>
+      <div><b>שמירת פרויקט מול PDF ו-Word:</b><span>לפני סגירה מומלץ לשמור קובץ פרויקט ב-«ייבוא וייצוא». ב-<b>PDF</b> העימוד, המסגרות והגופנים נשמרים בדיוק מוחלט ללא עמודים ריקים; ב-<b>Word</b> נשמרים גם אותיות הציון והכניסה התלויה של הערות השוליים.</span></div>
+    </div>
+  </div>
+</div>
+<div id="pgio" class="ovl" hidden="" role="dialog" aria-label="ייבוא וייצוא">
+  <div class="ovh"><h2>ייבוא וייצוא</h2><button class="btn pri" type="button" data-ovclose="">✕ חזרה לעריכה</button></div>
+  <div class="ovb io">
+    <h3>ייבוא</h3>
+    <div class="iogrid">
+      <button class="iob" type="button" id="imp"><b>▤　ייבוא מ-Word</b><span>קובץ אחד או כמה קבצים (מאוחדים לספר אחד לפי הסדר). הכותרות מזוהות לפי סגנונות Word.</span></button>
+      <button class="iob" type="button" data-proxy="load"><b>פתיחת פרויקט / קובץ עיצוב שנשמר</b><span>המשך עבודה מקובץ שנשמר בעבר, עם העיצוב.</span></button>
+    </div>
+    <h3>ייצוא ושמירה</h3>
+    <div class="iogrid">
+      <button class="iob pri" type="button" data-proxy="print"><b>PDF</b><span>PDF עם טקסט אמיתי (אפשר להעתיק ולחפש), בגודל העמוד שנבחר.</span></button>
+      <button class="iob" type="button" data-proxy="word"><b>שמירה ל-Word</b><span>קובץ Word עם העיצוב, השער והערות השוליים.<em id="v25WordCssHint" class="v25-word-css-note" hidden> ⚠ עיצובי CSS מותאמים לא יופיעו במלואם ב-Word (מומלץ PDF)</em></span></button>
+      <button class="iob" type="button" data-proxy="save"><b>שמירת פרויקט (קובץ עיצוב)</b><span>שמירת הספר והעיצוב לקובץ, כדי להמשיך מאוחר יותר.</span></button>
+    </div>
+    <h3>שמירה אוטומטית (מצב סייפר)</h3>
+    <div id="ioUsb"></div>
+    <h3>ספר חדש</h3>
+    <div class="iogrid"><button class="iob" type="button" data-proxy="new"><b>התחלת ספר חדש וריק</b><span>התוכן, ההגדרות והשמירה האוטומטית (כולל באחסון התוסף) יתאפסו מיידית. כדאי לשמור פרויקט לפני כן.</span></button><button class="iob v20-danger-iob" type="button" id="btnResetAll"><b>אפס הכול (כמו הפעלה ראשונה)</b><span>מוחק את כל היסטוריית האחסון, ההגדרות, טיוטות הדיווחים והנתונים המקומיים במחשב ומפעיל מחדש כפעם ראשונה.</span></button></div>
+  </div>
+</div>
+<script src="js/glyphs-data.js"></script>
+<script src="js/core-state.js"></script>
+<script src="js/render-pagination.js"></script>
+<script src="js/editor-actions.js"></script>
+<script src="js/import-export-word.js"></script>
+<script src="js/ai-gemini.js"></script>
+<script src="js/fonts-init.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/otzaria-sync-v9.js"></script>
+<script src="js/standalone-and-search.js"></script>
+<script src="js/layout-toc-v10.js"></script>
+<script src="js/gallery-tabs.js"></script>
+<script src="js/live-edit.js"></script>
+<script src="js/exact-pdf.js"></script>
+<script src="js/otz-ribbon.js" id="otz-ribbon-js"></script>
+<script src="js/editor-fixes.js" id="bk-fixes"></script>
+<script src="js/haskamot.js" id="hkjs"></script>
+<script src="js/preface.js" id="pfjs"></script>
+<script src="js/dedications.js" id="ddjs"></script>
+<script src="js/dedications-toolbar.js" id="ddtbjs"></script>
+<script src="js/alignment.js" id="alignjs"></script>
+<script src="js/zone-formatting.js" id="zonejs"></script>
+<script src="js/box-image-fix.js" id="v19-box-image-fix-script"></script>
+<script src="js/gallery-tab-order.js" id="gallery-tab-order"></script>
+<script src="js/para-move.js" id="para-move"></script>
+<script src="js/page-navigation-fixes.js" id="edit-fixes"></script>
+<script src="js/v20-engine.js" id="v20-fixes"></script>
+<script src="js/para-buttons-fonts.js"></script>
+<script src="js/image-editor.js"></script>
+<script src="js/themes-gallery.js"></script>
+<script src="js/search-replace.js"></script>
+<script src="js/preflight.js"></script>
+<script src="js/print-controls.js"></script>
+<script src="js/citations.js"></script>
+<script src="js/sources-index.js"></script>
+<script src="js/abbreviations-index.js"></script>
+<script src="js/otzaria-bridge.js"></script>
+<script src="js/proofing-notes.js"></script>
+<script src="js/named-versions.js"></script>
+<script src="js/extra-toolbar.js"></script>
+<script src="js/otzaria-links.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/v20-init.js"></script>
+<script src="js/lazy-pages.js" id="lazy-pages"></script>
+<script src="js/auto-headings.js" id="auto-headings"></script>
+<script src="js/row-tidy.js" id="row-tidy-js"></script>
+<script src="js/header-order.js" id="header-order-js"></script>
+<script src="js/split-running-header.js" id="v26-split-rh"></script>
+<script src="js/v26-enhancements.js" id="v26-all-items-js"></script>
+<script src="js/automation-center.js" id="v27-automation-js"></script>
+</body></html>

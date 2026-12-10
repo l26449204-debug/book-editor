@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "com.bookeditor.layout",
+  "name": "עורך ספרים",
+  "version": "6.0.13",
+  "description": "עימוד ספרים בעברית: כותרות, גלריית עיצובים, שער, הערות שוליים, ייבוא מ-Word וייצוא ל-Word או PDF",
+  "author": "[השם שלך]",
+  "entrypoint": "index.html",
+  "minAppVersion": "0.9.97",
+  "sdkVersion": "1.x",
+  "stability": "stable",
+  "permissions": [
+    "fs.user_files.read",
+    "fs.user_files.write",
+    "plugin.storage.read",
+    "plugin.storage.write",
+    "app.open_url"
+  ],
+  "contributes": {
+    "toolTab": {
+      "title": "עורך ספרים",
+      "order": 211,
+      "defaultPinned": false,
+      "iconName": "book_24_regular"
+    }
+  }
+}
